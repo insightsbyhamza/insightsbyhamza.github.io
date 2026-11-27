@@ -494,6 +494,7 @@ ul, ol { list-style: none; }
 .tr-bxc { position: absolute; left: 50%; bottom: calc(7.9cqw + 12.4cqw - 20px); z-index: 2; width: 0; height: 0; }
 .tr-bxc span { position: absolute; left: 0; top: 0; width: 21cqw; aspect-ratio: 16 / 9; translate: -50% -50%; overflow: hidden; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px rgba(245, 180, 0, .45), 0 20px 40px rgba(0, 0, 0, .75); opacity: 0; animation: trBxFly 1.1s cubic-bezier(.2, .9, .25, 1.15) both; animation-delay: calc(900ms + var(--k) * 140ms); }
 .tr-bxc img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.tr-bxc span:not(.ok) { visibility: hidden; } /* a card shows only once its picture has loaded */
 @keyframes trBxIn { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
 @keyframes trBxLid { 0%, 18% { transform: none; } 34%, 100% { transform: translateY(-30px) rotateX(70deg) rotateZ(-14deg) translateX(-30%); opacity: 0; } }
 @keyframes trBxGlow { 0%, 18% { opacity: 0; } 30%, 100% { opacity: 1; } }
@@ -1112,7 +1113,8 @@ ul, ol { list-style: none; }
     var tr = $("tr"), box = $("trBox"), stage = $("trStage"), bar = $("trBar"), IMGP = "/concepts/trust/img/";
     var NC = ["crm-lead-automation", "n8n-lead-system", "landbot-whatsapp-bot"];
     var CODE = H.AUTO.filter(function (a) { return NC.indexOf(a.id) < 0; }), NOCODE = H.AUTO.filter(function (a) { return NC.indexOf(a.id) >= 0; });
-    var DASH = H.TOP.map(function (t) { return t.img; }).concat([IMGP + "conf-social.webp", IMGP + "conf-sentiment.webp", IMGP + "conf-risk.webp", IMGP + "conf-media-workers.webp", IMGP + "client-leads-looker.webp"]);
+    /* the cards use small 640px copies (intro-*.webp, about 20 KB each), so they are there in time even on a slow line */
+    var DASH = H.TOP.map(function (t) { return t.img.split("/").pop(); }).concat(["conf-social.webp", "conf-sentiment.webp", "conf-risk.webp", "conf-media-workers.webp", "client-leads-looker.webp"]).map(function (n) { return IMGP + "intro-" + n; });
     var INDS = IND.map(function (x) { return x[2]; });
     var SC = [
       { t: "mh", d: 1700 },
@@ -1140,7 +1142,14 @@ ul, ol { list-style: none; }
       if (s.t === "words") return '<div class="tr-sc"><p class="tr-big mid">' + s.big + '</p><div class="tr-words">' + INDS.map(function (w, i) { return '<span style="--i:' + i + '">' + esc(w) + "</span>"; }).join("") + "</div></div>";
       return '<div class="tr-sc tr-lock"><p class="pre">I turn your</p><h3><span>Data into <em>dashboards.</em></span><span>Busywork into <em>automation.</em></span></h3><p class="sm">Open to full-time roles &amp; freelance projects.</p><button type="button" class="btn btn--k" data-go="work">See my work</button></div>';
     }
-    var k = -1, timer = 0, mt = 0, raf = 0, t0 = 0, opener = null;
+    var k = -1, timer = 0, mt = 0, raf = 0, t0 = 0, opener = null, keep = [], pre = 0;
+    function preload(all) {
+      var list = [];
+      if (pre < 1) list = list.concat([IMGP + "mh-logo-white.webp"], DASH);
+      if (all && pre < 2) list = list.concat(H.AUTO.map(function (a) { return IMGP + "auto-" + a.id + ".webp"; }));
+      pre = Math.max(pre, all ? 2 : 1);
+      list.forEach(function (src) { var im = new Image(); im.src = src; keep.push(im); });
+    }
     function montage(s) {
       var imgs = stage.querySelectorAll(".tr-mt img"), cap = stage.querySelector(".tr-cap"), j = 0;
       function cut() {
@@ -1158,13 +1167,17 @@ ul, ol { list-style: none; }
       stage.innerHTML = html(s);
       box.classList.toggle("full", s.t === "fan" || s.t === "mont"); box.classList.toggle("dark", s.t === "mont");
       if (s.t === "mont") montage(s);
+      if (s.t === "fan") [].forEach.call(stage.querySelectorAll(".tr-bxc img"), function (im) {
+        var ok = function () { im.parentNode.classList.add("ok"); };
+        if (im.complete && im.naturalWidth) ok(); else im.addEventListener("load", ok);
+      });
       t0 = performance.now() - START[n];
       timer = setTimeout(function () { show(n + 1); }, s.d);
     }
     function tick() { if (tr.hidden) return; bar.style.width = Math.min(100, (performance.now() - t0) / TOTAL * 100) + "%"; raf = window.requestAnimationFrame ? requestAnimationFrame(tick) : 0; }
     function open() {
       opener = document.activeElement;
-      DASH.concat(H.AUTO.map(function (a) { return IMGP + "auto-" + a.id + ".webp"; })).forEach(function (src) { var im = new Image(); im.src = src; });
+      preload(true);
       tr.hidden = false; void tr.offsetWidth; tr.classList.add("on"); if (document.documentElement) document.documentElement.style.overflow = "hidden";
       show(0); if (window.cancelAnimationFrame) cancelAnimationFrame(raf); raf = window.requestAnimationFrame ? requestAnimationFrame(tick) : 0; $("trSkip").focus();
     }
@@ -1175,6 +1188,7 @@ ul, ol { list-style: none; }
       if (opener && opener.focus) opener.focus();
     }
     $("playIntro").addEventListener("click", open);
+    $("playIntro").addEventListener("pointerenter", function () { preload(false); });
     $("trNext").addEventListener("click", function () { show(k + 1); });
     $("trSkip").addEventListener("click", close);
     tr.addEventListener("click", function (e) {
@@ -1190,6 +1204,7 @@ ul, ol { list-style: none; }
         try { seen = localStorage.getItem("hz-intro-seen") === "1"; } catch (e) {}
         if (!force && (seen || loc.hash || calm)) return;
         try { localStorage.setItem("hz-intro-seen", "1"); } catch (e) {}
+        preload(false); /* the dashboards start loading now, not after the whole page */
         var go = function () { setTimeout(function () { if (!tr.classList.contains("on")) open(); }, 350); };
         if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
       } catch (e) {} /* no browser (the AI facts builder reads this page in Node): just no auto-play */
