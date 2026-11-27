@@ -54,9 +54,9 @@ ul, ol { list-style: none; }
 .srch-t, .srch-x { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border: 0; border-radius: 999px; background: none; color: var(--ink); cursor: pointer; }
 .srch-t:hover { background: var(--y); }
 .srch-t svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-.srch-i { width: 0; min-width: 0; padding: 0; border: 0; outline: 0; background: none; font: 500 14px var(--sans); color: var(--ink); transition: width .3s var(--ease); }
+.srch-i { width: 0; min-width: 0; padding: 0; border: 0; outline: 0; background: none; font: 500 16px/24px var(--sans); color: var(--ink); caret-color: var(--ink); transition: width .3s var(--ease); } /* 16px: a taller caret, and phones do not zoom in on the field */
 .srch.on .srch-i { width: clamp(150px, 16vw, 230px); padding-right: 4px; }
-.srch-i::placeholder { color: var(--mut); }
+.srch-i::placeholder { color: var(--mut); font-size: 14px; }
 .srch-i::-webkit-search-cancel-button { display: none; }
 .srch-x { width: 32px; height: 32px; font-size: 13px; color: var(--mut); }
 .srch-x:hover { color: var(--ink); }
