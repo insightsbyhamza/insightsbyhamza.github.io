@@ -185,6 +185,17 @@ ul, ol { list-style: none; }
 .cs { position: relative; display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: 22px; width: min(1180px, 100%); max-height: calc(100vh - 32px); max-height: calc(100svh - 32px); overflow: auto; padding: 22px; border-radius: 28px; background: #fff; box-shadow: 0 30px 80px rgba(0, 0, 0, .3); animation: up .35s var(--ease) both; }
 .cs .x { position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 18px; z-index: 2; }
 .cs .x:hover { background: var(--ink); color: #fff; }
+.cs.wk { grid-template-columns: minmax(0, 1fr); }
+.cs.wk > .x { position: sticky; top: 0; right: auto; justify-self: end; margin: -4px -4px -62px 0; } /* stays in view while a long list scrolls */
+.wk-d { margin-top: 6px; font-size: 14.5px; color: #4A4E57; }
+.wk-g { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 12px; margin-top: 18px; padding-bottom: 6px; }
+.wk-g .bd small { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); }
+.wk-g .bd { gap: 5px; padding: 12px 14px 14px; }
+.wk-g .pc b { font-size: 15.5px; }
+.wk-g .pc em { white-space: normal; }
+.cs .bk { display: inline-flex; align-items: center; height: 32px; margin-bottom: 12px; padding: 0 13px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--ink); font-size: 13px; font-weight: 600; }
+.cs .bk:hover { background: var(--y); box-shadow: none; }
+.cs .bk + small.k { display: block; }
 .cs small.k { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--mut); }
 .cs h3 { margin-top: 4px; padding-right: 40px; font-weight: 600; font-size: clamp(24px, 2vw, 34px); line-height: 1.08; letter-spacing: -.03em; }
 .cs dl { display: grid; gap: 12px; margin-top: 16px; }
@@ -543,6 +554,7 @@ ul, ol { list-style: none; }
   .hero h1 > span { white-space: normal; }
   .ind { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ab, .end, .cs { grid-template-columns: minmax(0, 1fr); }
+  .wk-g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sh { flex-direction: column; align-items: flex-start; }
   .idc { width: min(320px, 100%); margin: 8px auto 0; }
   .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; padding-top: 0; }
@@ -587,6 +599,11 @@ ul, ol { list-style: none; }
   .brief .bf-2 { grid-template-columns: minmax(0, 1fr); }
   .hp-ft { flex-direction: column; gap: 6px; }
   .cs dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .wk-g { grid-template-columns: minmax(0, 1fr); }
+  .wk-g .pc { flex-direction: row; align-items: center; }
+  .wk-g .pc .im { flex: none; width: min(112px, 34%); aspect-ratio: 4 / 3; margin: 10px 0 10px 10px; }
+  .wk-g .pc .bd { min-width: 0; padding: 12px; overflow-wrap: anywhere; }
+  .wk-g .ft { margin-top: 2px; padding-top: 0; } .wk-g .go { display: none; }
   .hero .btns { flex-wrap: wrap; }
 }
 </style>
@@ -901,11 +918,26 @@ ul, ol { list-style: none; }
   /* case study, in the lecture's order */
   var ov = $("ov"), cs = $("cs"), last = null;
   function row(label, html) { return html ? "<div><dt>" + label + "</dt><dd>" + html + "</dd></div>" : ""; }
-  function openCase(key) {
+  var indNow = null; // the industry whose list is (or was last) open in the window
+  cs.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-case]"); if (b && indNow) openCase(b.getAttribute("data-case"), indNow); });
+  function openInd(x, focusKey) {
+    var list = WORK[x[2]].map(function (k) { return CASES.filter(function (c) { return c.key === k; })[0]; }).filter(Boolean);
+    if (!ov.classList.contains("on")) last = document.activeElement;
+    cs.style.setProperty("--c", "var(--y)"); cs.classList.add("wk"); cs.style.setProperty("--n", list.length < 4 ? list.length : 4);
+    cs.innerHTML = '<button type="button" class="x" id="csx" aria-label="Close">✕</button><div><small class="k">Industry · ' + esc(x[4]) + '</small><h3 id="csT">' + esc(x[2]) + '</h3><p class="wk-d">' + esc(x[3]) + '</p><div class="wk-g">' +
+      list.map(function (c, i) {
+        return '<button type="button" class="pc" data-case="' + c.key + '" style="--c:' + c.c + ";--i:" + i + '"><span class="im">' + badge(c) + thumb(c) + '</span><span class="bd"><small>' + (c.tab === "d" ? "Dashboard" : "Automation") + "</small><b>" + esc(c.title.split(":")[0]) + '</b><span class="ft"><em>' + esc(c.chip) + '</em><span class="go">Case study →</span></span></span></button>';
+      }).join("") + "</div></div>";
+    indNow = x;
+    ov.classList.add("on"); document.body.classList.add("lock"); cs.scrollTop = 0; $("csx").addEventListener("click", closeCase);
+    var f = focusKey && cs.querySelector('[data-case="' + focusKey + '"]'); (f || $("csx")).focus();
+  }
+  function openCase(key, from) {
     var c = CASES.filter(function (x) { return x.key === key; })[0]; if (!c) return;
-    last = document.activeElement; cs.style.setProperty("--c", c.c);
+    if (!ov.classList.contains("on")) last = document.activeElement;
+    cs.classList.remove("wk"); cs.style.setProperty("--c", c.c);
     var tags = function (list) { return '<span class="tags">' + list.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</span>"; };
-    cs.innerHTML = '<button type="button" class="x" id="csx" aria-label="Close">✕</button><div><small class="k">Case study · ' + c.kind + '</small><h3 id="csT">' + esc(c.title) + "</h3><dl>" +
+    cs.innerHTML = '<button type="button" class="x" id="csx" aria-label="Close">✕</button><div>' + (from ? '<button type="button" class="bk" id="csb">← ' + esc(from[2]) + "</button>" : "") + '<small class="k">Case study · ' + c.kind + '</small><h3 id="csT">' + esc(c.title) + "</h3><dl>" +
       row("Client", c.client ? esc(c.client) : "") + row(c.problemL || "Problem", esc(c.problem)) + row("Solution", esc(c.solution)) +
       row("Process", c.process ? "<ol>" + c.process.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>" : "") +
       row("Features", c.features ? tags(c.features) : "") + row("Technology", tags(c.tools)) +
@@ -921,7 +953,8 @@ ul, ol { list-style: none; }
     th.innerHTML = "";
     if (c.shots.length > 1) { th.innerHTML = c.shots.map(function (s) { return '<button type="button" aria-label="' + esc(s.label) + '"><img src="' + s.src + '" alt=""></button>'; }).join(""); [].forEach.call(th.children, function (b, k) { b.addEventListener("click", function () { shot(k); }); }); }
     shot(0);
-    ov.classList.add("on"); document.body.classList.add("lock"); $("csx").addEventListener("click", closeCase); $("csx").focus();
+    if (from) $("csb").addEventListener("click", function () { openInd(from, key); });
+    ov.classList.add("on"); document.body.classList.add("lock"); cs.scrollTop = 0; $("csx").addEventListener("click", closeCase); $("csx").focus();
   }
   function closeCase() { ov.classList.remove("on"); document.body.classList.remove("lock"); if (last && last.focus) last.focus(); }
   ov.addEventListener("click", function (e) { if (e.target === ov) closeCase(); });
@@ -1017,6 +1050,12 @@ ul, ol { list-style: none; }
     pad: '<path d="M7.5 8h9a4.5 4.5 0 0 1 4.4 5.5l-.8 3.3a2.3 2.3 0 0 1-3.9 1L14.5 16h-5l-1.7 1.8a2.3 2.3 0 0 1-3.9-1l-.8-3.3A4.5 4.5 0 0 1 7.5 8Z"/><path d="M8 11v3M6.5 12.5h3"/><path d="M15.5 11.5h.01M17 13.5h.01"/>',
     care: '<path d="M12 20s-8-4.6-8-10.3A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 8 2.4C20 15.4 12 20 12 20Z"/><path d="M7.6 12.2h2.2l1.3-2.6 2 4.6 1.2-2h2.1"/>'
   };
+  // the work of one industry, in the order it is listed: public sector = the five internal dashboards and what the CV lists under that job
+  var WORK = {
+    "Public sector & media": ["social-media-monitoring", "sentiment-analysis", "campaign-tracking-looker", "content-risk-severity", "media-workers-insurance",
+      "daily-media-monitoring", "newspaper-archive-scraper", "urgent-case-alert", "brand24-monitoring", "youtube-sentiment-mcp", "speech-to-text", "landbot-whatsapp-bot"],
+    "Home services": ["lead-report-looker", "crm-lead-automation", "n8n-lead-system"]
+  };
   // [icon, case study it opens, industry, what I did there, source: Job = employer, Client = client work, Project = portfolio project]; x[2] is also used by the ask box
   var IND = [["cart", "amazon-product-analytics", "E-commerce", "Two roles: PPC, pricing and sales dashboards", "Job"],
     ["gov", "daily-media-monitoring", "Public sector & media", "Three years: monitoring, scrapers, alerts", "Job"],
@@ -1028,7 +1067,11 @@ ul, ol { list-style: none; }
   $("ind").innerHTML = IND.map(function (x) {
     return '<li><button type="button" data-case="' + x[1] + '"><i aria-hidden="true"><svg viewBox="0 0 24 24">' + SVG[x[0]] + '</svg></i><span class="src src-' + x[4].toLowerCase() + '">' + x[4] + '</span><span class="go" aria-hidden="true">→</span><b>' + esc(x[2]) + '</b><span class="ds">' + esc(x[3]) + "</span></button></li>";
   }).join("");
-  $("ind").addEventListener("click", function (e) { var b = e.target.closest("[data-case]"); if (b) openCase(b.dataset.case); });
+  $("ind").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-case]"); if (!b) return;
+    var x = IND.filter(function (y) { return y[1] === b.dataset.case; })[0];
+    if (x && WORK[x[2]]) openInd(x); else openCase(b.dataset.case);
+  });
 
   /* 6. about: one hanging tag per role (dates, role, place, status), as on the live site */
   var JOBS = [{ d: "Oct 2026 – Present", r: "Growth Data & AI Specialist", o: "Remote Opus", x: "AI lead follow-up · CRM automation · dashboards", st: "Current", cls: "now" }]
