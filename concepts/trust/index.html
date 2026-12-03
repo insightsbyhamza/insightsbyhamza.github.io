@@ -490,8 +490,7 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
 @keyframes trPush { from { transform: scale(1); } to { transform: scale(1.07) translateX(-2%); } }
 .tr-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 80% at 70% 40%, rgba(245, 180, 0, .16), transparent 70%), linear-gradient(90deg, rgba(0, 0, 0, .8), rgba(0, 0, 0, .2)); }
 .tr-box.full .tr-bg img { opacity: .4; }
-.tr-grain { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .05; /* plain blend: 'overlay' made the card flights stutter */ background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
-.tr-vid { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; background: var(--ink); }
+.tr-grain { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .05; /* plain blend: 'overlay' made the card flights stutter */ background: url("/concepts/trust/img/intro-grain.webp") 0 0 / 180px 180px; will-change: transform; /* a ready-made noise picture on its own layer: the SVG noise filter was drawn again on every repaint */ }
 .tr-stage { position: absolute; z-index: 2; inset: 0; }
 .tr-sc { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 8% 4%; text-align: center; animation: trIn .55s var(--ease) both; }
 .tr-sc.wide { padding: 0; }
@@ -525,8 +524,8 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
 @keyframes trBxFlyM { 0% { opacity: .01; transform: translate3d(0, 40px, 0) rotate(0deg) scale(.3); } 30% { opacity: 1; } 100% { opacity: 1; transform: translate3d(var(--txm), var(--tym), 0) rotate(var(--r)) scale(1); } }
 /* automation montage: real two-tone pictures, quick cuts */
 .tr-mt { background: var(--ink); }
-.tr-mt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; }
-.tr-mt img.on { opacity: 1; animation: trKen 1.6s linear both; }
+.tr-mt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s linear .25s; } /* hidden pictures are not drawn */
+.tr-mt img.on { opacity: 1; visibility: visible; transition: opacity .25s, visibility 0s; animation: trKen 1.6s linear both; }
 @keyframes trKen { from { transform: scale(1.07); } to { transform: scale(1); } }
 .tr-mt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 38%, rgba(20, 22, 28, .88)); }
 .tr-cap { position: absolute; z-index: 1; left: 6%; bottom: 15%; max-width: 72%; color: #fff; text-align: left; }
@@ -782,8 +781,9 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
 <!-- intro: the live site's "Play intro" trailer, rebuilt in this page's colours (opened from the hero) -->
 <div class="tr" id="tr" role="dialog" aria-modal="true" aria-label="Intro: Muhammad Hamza, Data Analyst and Automation Specialist" hidden>
   <div class="tr-box" id="trBox">
-    <!-- the intro is a video (3 Dec 2026), made frame by frame from the code intro in concepts/intro-film -->
-    <video class="tr-vid" id="trVid" muted playsinline preload="none" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+    <!-- the live intro's photo (him at a laptop), set up as on the live site: darkened, edges faded, slow push -->
+    <div class="tr-bg" aria-hidden="true"><img src="/images/hero/laptop-a2-intro.webp" alt="" width="1296" height="1616"></div>
+    <div class="tr-grain" aria-hidden="true"></div>
     <div class="tr-stage" id="trStage" aria-live="polite"></div>
     <div class="tr-ui">
       <span class="tr-bar" aria-hidden="true"><i id="trBar"></i></span>
@@ -1172,66 +1172,94 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
     b.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); var l = document.querySelector && document.querySelector(".logo"); if (l && l.focus) l.focus({ preventScroll: true }); });
   })();
 
-  /* intro: a video since 3 Dec 2026 (Hamza: smooth on every PC, less work for the browser). It was made frame by frame
-     from the code intro (concepts/intro-film), so every frame is there and evenly spaced: 16:9 for computers, 9:15 for
-     phones (the page's 620px switch), first frame as poster, 27.8 seconds, no sound. The last scene's words and its
-     "See my work" button are HTML on top of the video, so they stay sharp and clickable. */
+  /* intro trailer (the live site's "Play intro", in this page's colours): 9 short scenes, about 27 seconds.
+     Only one number, 7+ years (his call, 24 Nov: no counts of dashboards, automations or industries). Pictures come from this page. */
   (function () {
-    var tr = $("tr"), stage = $("trStage"), bar = $("trBar"), vid = $("trVid");
-    var START = [0, 1700, 3500, 5200, 8600, 10300, 15900, 17500, 20800, 23600], LAST = 9, TOTAL = 27800; /* scene starts in the video (ms) */
-    var LOCK = '<div class="tr-sc tr-lock"><p class="pre">I turn your</p><h3><span>Data into <em>dashboards.</em></span><span>Busywork into <em>automation.</em></span></h3><p class="sm">Open to full-time roles &amp; freelance projects.</p><button type="button" class="btn btn--k" data-go="work">See my work</button></div>';
-    var raf = 0, opener = null, lock = false, cur = "", jobs = {}, run = 0;
-    /* no download (Hamza 3 Dec 2026): the video sits on the server mixed with this key (tools/intro-video/protect.py), so a
-       right click, a copied link or a download manager gets no playable file; the page unmixes it and plays it from memory */
-    var INTRO_KEY = [109, 104, 45, 105, 110, 116, 114, 111, 45, 51, 100, 101, 99, 45, 50, 54];
-    vid.muted = true;
-    function fetchVideo(s) {
-      if (!window.fetch || !window.Blob || !window.URL || !URL.createObjectURL) return Promise.reject(new Error("no fetch"));
-      return fetch(s + ".dat").then(function (r) { if (!r.ok) throw new Error("video " + r.status); return r.arrayBuffer(); }).then(function (buf) {
-        var b = new Uint8Array(buf), n = INTRO_KEY.length;
-        for (var i = 0; i < b.length; i++) b[i] ^= INTRO_KEY[i % n];
-        return URL.createObjectURL(new Blob([b], { type: "video/mp4" }));
+    var tr = $("tr"), box = $("trBox"), stage = $("trStage"), bar = $("trBar"), IMGP = "/concepts/trust/img/";
+    var NC = ["crm-lead-automation", "n8n-lead-system", "landbot-whatsapp-bot"];
+    var CODE = H.AUTO.filter(function (a) { return NC.indexOf(a.id) < 0; }), NOCODE = H.AUTO.filter(function (a) { return NC.indexOf(a.id) >= 0; });
+    /* the cards use small 640px copies (intro-*.webp, about 20 KB each), so they are there in time even on a slow line */
+    var DASH = H.TOP.map(function (t) { return t.img.split("/").pop(); }).concat(["dash-hospital-overview.webp", "conf-social.webp", "conf-sentiment.webp", "conf-risk.webp", "conf-media-workers.webp", "client-leads-looker.webp"]).map(function (n) { return IMGP + "intro-" + n; });
+    var INDS = IND.map(function (x) { return x[2]; });
+    var SC = [
+      { t: "mh", d: 1700 },
+      { t: "big", d: 1800, big: "7<em>+</em>", line: "Years of experience" },
+      { t: "big", d: 1700, big: "Dashboards", line: "&amp; reports, from raw data", mid: true },
+      { t: "fan", d: 3400 },
+      { t: "big", d: 1700, big: "Workflows", line: "on autopilot", mid: true },
+      { t: "mont", d: 5600, list: CODE },
+      { t: "big", d: 1600, big: "No<em>-</em>code", line: "Automation", word: true },
+      { t: "mont", d: 3300, list: NOCODE },
+      { t: "words", d: 2800, big: "Industries" },
+      { t: "end", d: 4200 }
+    ];
+    var TOTAL = 0, START = SC.map(function (s) { var a = TOTAL; TOTAL += s.d; return a; });
+    function html(s) {
+      if (s.t === "mh") return '<div class="tr-sc"><img class="tr-mh" src="' + IMGP + 'mh-logo-white.webp" alt="mh"><p class="tr-kick">Data Analyst &amp; Automation Specialist</p></div>';
+      if (s.t === "big") return '<div class="tr-sc"><p class="tr-big' + (s.word ? " word" : "") + (s.mid ? " mid" : "") + '">' + s.big + '</p><p class="tr-line">' + s.line + "</p></div>";
+      /* dashboards fly out of a box that opens, as in the live intro; the box says "Raw data" (no counts on this site) */
+      if (s.t === "fan") return '<div class="tr-sc wide tr-bxs"><div class="tr-bxc">' + DASH.map(function (src, k) {
+        var nb = DASH.length, t = nb > 1 ? k / (nb - 1) : .5, ang = -62 + t * 124, rad = ang * Math.PI / 180;
+        var tx = Math.sin(rad) * 34, ty = (-Math.cos(rad) * 30 - 8) * 9 / 16, tym = (-Math.cos(rad) * 36 - 10) * 1.2, txm = Math.sin(rad) * 25;
+        return '<span style="--k:' + k + ";--tx:" + tx.toFixed(1) + "cqw;--ty:" + ty.toFixed(1) + "cqw;--tym:" + tym.toFixed(1) + "cqw;--txm:" + txm.toFixed(1) + "cqw;--r:" + (ang * .35).toFixed(1) + 'deg"><img src="' + src + '" alt="" decoding="async"></span>';
+      }).join("") + '</div><div class="tr-bx"><div class="tr-bx-lid"></div><div class="tr-bx-body"><span>Raw data</span></div></div></div>';
+      if (s.t === "mont") return '<div class="tr-sc wide tr-mt">' + s.list.map(function (a) { return '<img src="' + IMGP + "intro-auto-" + a.id + '.webp" alt="" decoding="async">'; }).join("") + '<p class="tr-cap"><small></small><b></b></p></div>';
+      if (s.t === "words") return '<div class="tr-sc"><p class="tr-big mid">' + s.big + '</p><div class="tr-words">' + INDS.map(function (w, i) { return '<span style="--i:' + i + '">' + esc(w) + "</span>"; }).join("") + "</div></div>";
+      return '<div class="tr-sc tr-lock"><p class="pre">I turn your</p><h3><span>Data into <em>dashboards.</em></span><span>Busywork into <em>automation.</em></span></h3><p class="sm">Open to full-time roles &amp; freelance projects.</p><button type="button" class="btn btn--k" data-go="work">See my work</button></div>';
+    }
+    var k = -1, timer = 0, mt = 0, raf = 0, t0 = 0, opener = null, keep = [], pre = 0;
+    function preload(all) {
+      var list = [];
+      if (pre < 1) list = list.concat([IMGP + "mh-logo-white.webp", "/images/hero/laptop-a2-intro.webp"], DASH); /* the photo too, so it is ready when the intro opens */
+      pre = Math.max(pre, 1);
+      list.forEach(function (src) { var im = new Image(); im.decoding = "async"; im.src = src; if (im.decode) im.decode().catch(function () {}); keep.push(im); });
+      /* the montage pictures only download here; each is decoded just before its turn (montage), so the opening and the
+         dashboard fan do not stutter while ten big pictures decode at once (measured on his PC, 3 Dec 2026) */
+      if (all && pre < 2) { pre = 2; H.AUTO.forEach(function (a) { var im = new Image(); im.decoding = "async"; im.src = IMGP + "intro-auto-" + a.id + ".webp"; keep.push(im); }); }
+    }
+    function montage(s) {
+      var imgs = stage.querySelectorAll(".tr-mt img"), cap = stage.querySelector(".tr-cap"), j = 0;
+      function warm(q) { var im = imgs[q]; if (im && im.decode) im.decode().catch(function () {}); } /* next picture ready before its cut */
+      function cut() {
+        var a = s.list[j];
+        [].forEach.call(imgs, function (im, q) { im.classList.toggle("on", q === j); });
+        cap.querySelector("small").textContent = a.runLabel; cap.querySelector("b").textContent = a.title;
+        cap.classList.remove("in"); void cap.offsetWidth; cap.classList.add("in"); j++; warm(j);
+      }
+      cut(); mt = setInterval(function () { if (j < s.list.length) cut(); }, s.d / s.list.length);
+    }
+    function show(n) {
+      clearTimeout(timer); clearInterval(mt);
+      if (n >= SC.length) { close(); return; }
+      k = n; var s = SC[n];
+      stage.innerHTML = html(s);
+      box.classList.toggle("full", s.t === "fan" || s.t === "mont"); box.classList.toggle("dark", s.t === "mont");
+      if (s.t === "mont") montage(s);
+      if (s.t === "fan") [].forEach.call(stage.querySelectorAll(".tr-bxc img"), function (im) {
+        var ok = function () { im.parentNode.classList.add("ok"); };
+        if (im.complete && im.naturalWidth) ok(); else im.addEventListener("load", ok);
       });
+      t0 = performance.now() - START[n];
+      timer = setTimeout(function () { show(n + 1); }, s.d);
+      var nx = SC[n + 1];
+      if (nx && nx.t === "mont") { var w = new Image(); w.decoding = "async"; w.src = IMGP + "intro-auto-" + nx.list[0].id + ".webp"; if (w.decode) w.decode().catch(function () {}); keep.push(w); }
     }
-    function load() { /* starts loading the right video (at page load when the intro will open by itself, or when Play intro is pointed at); resolves when it is ready */
-      var phone = !!(window.matchMedia && matchMedia("(max-width: 620px)").matches), s = "/video/intro-" + (phone ? "9x15" : "16x9");
-      if (cur !== s) { cur = s; vid.poster = s + ".webp"; }
-      if (!jobs[s]) { jobs[s] = fetchVideo(s); jobs[s].catch(function () { jobs[s] = null; }); }
-      return jobs[s].then(function (u) { if (cur === s && vid.getAttribute("src") !== u) vid.src = u; return u; });
-    }
-    function scene(ms) { var k = 0; while (k + 1 < START.length && ms >= START[k + 1]) k++; return k; }
-    function tick() {
-      if (tr.hidden) return;
-      var ms = (vid.currentTime || 0) * 1000, end = scene(ms) === LAST;
-      bar.style.transform = "scaleX(" + Math.min(1, ms / TOTAL).toFixed(4) + ")";
-      if (end !== lock) { lock = end; stage.innerHTML = end ? LOCK : ""; }
-      raf = window.requestAnimationFrame ? requestAnimationFrame(tick) : 0;
-    }
+    function tick() { if (tr.hidden) return; bar.style.transform = "scaleX(" + Math.min(1, (performance.now() - t0) / TOTAL).toFixed(4) + ")"; raf = window.requestAnimationFrame ? requestAnimationFrame(tick) : 0; }
     function open() {
       opener = document.activeElement;
-      var me = ++run;
-      tr.hidden = false; void tr.offsetWidth; tr.classList.add("on"); if (document.documentElement) { document.documentElement.style.overflow = "hidden"; if (document.documentElement.classList) document.documentElement.classList.add("tr-open"); }
-      lock = false; stage.innerHTML = "";
-      load().then(function () {
-        if (me !== run) return; /* closed meanwhile */
-        try { vid.currentTime = 0; } catch (e) {}
-        var p = vid.play ? vid.play() : null;
-        if (p && p.catch) p.catch(function (e) { if (me === run && (!e || e.name !== "AbortError")) close(); }); /* video blocked (e.g. a phone saving power): no intro, the page stays usable */
-      }, function () { if (me === run) close(); }); /* video could not be loaded: no intro */
-      if (window.cancelAnimationFrame) cancelAnimationFrame(raf); raf = window.requestAnimationFrame ? requestAnimationFrame(tick) : 0; $("trSkip").focus();
+      preload(true);
+      tr.hidden = false; void tr.offsetWidth; tr.classList.add("on"); if (document.documentElement) { var de = document.documentElement, bd = document.body, bw = bd && bd.getBoundingClientRect ? bd.getBoundingClientRect().width : 0; de.style.overflow = "hidden"; if (bw) bd.style.width = bw + "px"; /* the page keeps its exact width without the scrollbar: nothing behind is laid out again */ if (document.documentElement.classList) document.documentElement.classList.add("tr-open"); }
+      show(0); if (window.cancelAnimationFrame) cancelAnimationFrame(raf); raf = window.requestAnimationFrame ? requestAnimationFrame(tick) : 0; $("trSkip").focus();
     }
     function close() {
-      run++;
-      if (window.cancelAnimationFrame) cancelAnimationFrame(raf); if (vid.pause) vid.pause();
-      tr.classList.remove("on"); if (document.documentElement) { document.documentElement.style.overflow = ""; if (document.documentElement.classList) document.documentElement.classList.remove("tr-open"); }
-      setTimeout(function () { tr.hidden = true; stage.innerHTML = ""; lock = false; }, 350);
+      clearTimeout(timer); clearInterval(mt); if (window.cancelAnimationFrame) cancelAnimationFrame(raf);
+      tr.classList.remove("on"); if (document.documentElement) { document.documentElement.style.overflow = ""; if (document.body) document.body.style.width = ""; if (document.documentElement.classList) document.documentElement.classList.remove("tr-open"); }
+      setTimeout(function () { tr.hidden = true; stage.innerHTML = ""; }, 350);
       if (opener && opener.focus) opener.focus();
     }
-    vid.addEventListener("ended", close);
     $("playIntro").addEventListener("click", open);
-    $("playIntro").addEventListener("pointerenter", function () { load().catch(function () {}); });
-    $("trBox").addEventListener("contextmenu", function (e) { e.preventDefault(); }); /* no "Save video as" menu on the intro */
-    $("trNext").addEventListener("click", function () { var k = scene((vid.currentTime || 0) * 1000) + 1; if (k >= START.length) close(); else vid.currentTime = START[k] / 1000; });
+    $("playIntro").addEventListener("pointerenter", function () { preload(false); });
+    $("trNext").addEventListener("click", function () { show(k + 1); });
     $("trSkip").addEventListener("click", close);
     tr.addEventListener("click", function (e) {
       if (e.target === tr) { close(); return; }
@@ -1244,7 +1272,7 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
       try {
         var loc = window.location || {}, force = /[?&]intro=1/.test(loc.search || "");
         if (!force && (loc.hash || calm)) return;
-        load().catch(function () {}); /* the video starts loading now, not after the whole page */
+        preload(false); /* the dashboards start loading now, not after the whole page */
         var go = function () { setTimeout(function () { if (!tr.classList.contains("on")) open(); }, 350); };
         if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
       } catch (e) {} /* no browser (the AI facts builder reads this page in Node): just no auto-play */
