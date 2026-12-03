@@ -316,8 +316,10 @@ ul, ol { list-style: none; }
 .xrow li i.ti.dk { background: var(--ink); box-shadow: none; }
 .xrow ul.sk { flex: 1; gap: 6px; } /* the skills fill every line to the right edge of the cards above */
 .xrow ul.sk li { flex: 1 1 auto; justify-content: center; }
-.xrow ul.ce { flex: 1; } /* the certificates also end at the cards' right edge (Hamza 3 Dec 2026) */
-.xrow ul.ce li { flex: 1 1 auto; justify-content: center; }
+.xrow ul.ce { flex: 1; gap: 6px; } /* the certificates also end at the cards' right edge (Hamza 3 Dec 2026) */
+.xrow ul.ce li { flex: 1 1 auto; justify-content: center; height: clamp(30px, 1.7vw, 33px); gap: 6px; padding: 0 10px 0 5px; font-size: clamp(11.5px, .66vw, 12.5px); } /* same size as the skill pills: the four certificates fit in one line (Hamza 3 Dec 2026) */
+.xrow ul.ce li i { width: 18px; height: 18px; font-size: 9px; }
+.xrow:has(> ul.sk) > .k, .xrow:has(> ul.ce) > .k { line-height: clamp(30px, 1.7vw, 33px); } /* label centred on the smaller pills */
 .xrow ul.sk::after { content: ""; flex: 1000 1 0px; } /* the last line keeps its natural width: an invisible spacer takes its free space (Hamza: only the full lines flush) */
 .xrow ul.sk li { height: clamp(30px, 1.7vw, 33px); gap: 6px; padding: 0 10px 0 5px; font-size: clamp(11.5px, .66vw, 12.5px); }
 .xrow li i.tx { font-size: 7.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
