@@ -479,17 +479,19 @@ ul, ol { list-style: none; }
 .tr { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: clamp(10px, 3vw, 40px); background: rgba(20, 22, 28, .72); opacity: 0; transition: opacity .35s; }
 .tr[hidden] { display: none; }
 .tr.on { opacity: 1; }
+html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open body > :not(.tr) *::before, html.tr-open body > :not(.tr) *::after { animation-play-state: paused !important; } /* nothing behind the intro keeps the browser busy */
 .tr-box { position: relative; width: min(1120px, 100%, calc(84vh * 16 / 9)); aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size; border-radius: 26px; background: var(--ink); box-shadow: 0 40px 100px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .08); transform: scale(.96); transition: transform .5s var(--ease); }
 .tr.on .tr-box { transform: none; }
 /* the photo: full height, darkened, edges faded into the box, a slow push like the live intro */
 .tr-bg { position: absolute; inset: 0; display: flex; justify-content: flex-end; }
-.tr-bg img { align-self: flex-end; height: 100%; width: auto; max-width: none; margin-right: 2%; transform-origin: 60% 100%; filter: grayscale(1) brightness(.45) contrast(1.08); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 88%, transparent 100%), linear-gradient(0deg, transparent 0%, #000 14%, #000 82%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 88%, transparent 100%), linear-gradient(0deg, transparent 0%, #000 14%, #000 82%, transparent 100%); mask-composite: intersect; transition: opacity .5s; }
+.tr-bg img { align-self: flex-end; height: 100%; width: auto; max-width: none; margin-right: 2%; transform-origin: 60% 100%; transition: opacity .5s; } /* grey, dark and faded edges are baked into laptop-a2-intro.webp (was a CSS filter + mask on every frame) */
 .tr.on .tr-bg img { animation: trPush 28s linear both; will-change: transform; backface-visibility: hidden; }
 .tr-box.full .tr-bg img { animation-play-state: paused; }
 @keyframes trPush { from { transform: scale(1); } to { transform: scale(1.07) translateX(-2%); } }
 .tr-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 80% at 70% 40%, rgba(245, 180, 0, .16), transparent 70%), linear-gradient(90deg, rgba(0, 0, 0, .8), rgba(0, 0, 0, .2)); }
 .tr-box.full .tr-bg img { opacity: .4; }
-.tr-grain { position: absolute; inset: -50%; z-index: 1; pointer-events: none; opacity: .05; /* plain blend: 'overlay' made the card flights stutter */ background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.tr-grain { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .05; /* plain blend: 'overlay' made the card flights stutter */ background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.tr-vid { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; background: var(--ink); }
 .tr-stage { position: absolute; z-index: 2; inset: 0; }
 .tr-sc { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 8% 4%; text-align: center; animation: trIn .55s var(--ease) both; }
 .tr-sc.wide { padding: 0; }
@@ -513,14 +515,14 @@ ul, ol { list-style: none; }
 .tr-bx-lid { position: absolute; left: -2%; right: -2%; top: -18px; height: 22px; border-radius: 6px; background: linear-gradient(180deg, #2E323B, #1B1E25); box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); transform-origin: 50% 100%; will-change: transform, opacity; animation: trBxLid 3400ms cubic-bezier(.5, 0, .2, 1) both; }
 .tr-bx::after { content: ""; position: absolute; left: 10%; right: 10%; top: -6px; height: 40px; translate: 0 -100%; border-radius: 50%; background: radial-gradient(closest-side, rgba(245, 180, 0, .7), rgba(245, 180, 0, .25) 60%, transparent); opacity: 0; will-change: opacity; animation: trBxGlow 3400ms ease both; }
 .tr-bxc { position: absolute; left: 50%; bottom: calc(7.9cqw + 12.4cqw - 20px); z-index: 2; width: 0; height: 0; }
-.tr-bxc span { position: absolute; left: 0; top: 0; width: 21cqw; aspect-ratio: 16 / 9; translate: -50% -50%; overflow: hidden; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px rgba(245, 180, 0, .45), 0 14px 28px rgba(0, 0, 0, .6); opacity: 0; will-change: transform, opacity; backface-visibility: hidden; animation: trBxFly 1.25s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(800ms + var(--k) * 95ms); } /* smooth: own GPU layer, light shadow, ease-out without overshoot */
+.tr-bxc span { position: absolute; left: 0; top: 0; width: 21cqw; aspect-ratio: 16 / 9; translate: -50% -50%; overflow: hidden; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px rgba(245, 180, 0, .45), 0 14px 28px rgba(0, 0, 0, .6); opacity: 0; will-change: transform, opacity; backface-visibility: hidden; animation: trBxFly 1.25s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(800ms + var(--k) * 95ms); } /* smooth: own GPU layer, light shadow, drawn from the first frame */
 .tr-bxc img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
 .tr-bxc span:not(.ok) { visibility: hidden; } /* a card shows only once its picture has loaded */
 @keyframes trBxIn { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
 @keyframes trBxLid { 0%, 18% { transform: none; } 34%, 100% { transform: translateY(-30px) rotateX(70deg) rotateZ(-14deg) translateX(-30%); opacity: 0; } }
 @keyframes trBxGlow { 0%, 18% { opacity: 0; } 30%, 100% { opacity: 1; } }
-@keyframes trBxFly { 0% { opacity: 0; transform: translate3d(0, 40px, 0) rotate(0deg) scale(.3); } 30% { opacity: 1; } 100% { opacity: 1; transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--r)) scale(1); } }
-@keyframes trBxFlyM { 0% { opacity: 0; transform: translate3d(0, 40px, 0) rotate(0deg) scale(.3); } 30% { opacity: 1; } 100% { opacity: 1; transform: translate3d(var(--txm), var(--tym), 0) rotate(var(--r)) scale(1); } }
+@keyframes trBxFly { 0% { opacity: .01; transform: translate3d(0, 40px, 0) rotate(0deg) scale(.3); } 30% { opacity: 1; } 100% { opacity: 1; transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--r)) scale(1); } }
+@keyframes trBxFlyM { 0% { opacity: .01; transform: translate3d(0, 40px, 0) rotate(0deg) scale(.3); } 30% { opacity: 1; } 100% { opacity: 1; transform: translate3d(var(--txm), var(--tym), 0) rotate(var(--r)) scale(1); } }
 /* automation montage: real two-tone pictures, quick cuts */
 .tr-mt { background: var(--ink); }
 .tr-mt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; }
@@ -542,7 +544,7 @@ ul, ol { list-style: none; }
 /* controls */
 .tr-ui { position: absolute; z-index: 3; left: 4%; right: 4%; bottom: 4.5%; display: flex; align-items: center; gap: 10px; }
 .tr-bar { flex: 1; height: 3px; overflow: hidden; border-radius: 3px; background: rgba(255, 255, 255, .2); }
-.tr-bar i { display: block; width: 0; height: 100%; background: var(--y); }
+.tr-bar i { display: block; width: 100%; height: 100%; background: var(--y); transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
 .tr-btn { flex: none; height: 36px; padding: 0 14px; border-radius: 999px; background: rgba(20, 22, 28, .55); color: #fff; font-size: 13px; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
 #trSkip { box-shadow: inset 0 0 0 1.5px var(--y); }
 .tr-btn:hover { background: var(--y); color: var(--ink); box-shadow: none; }
@@ -780,9 +782,8 @@ ul, ol { list-style: none; }
 <!-- intro: the live site's "Play intro" trailer, rebuilt in this page's colours (opened from the hero) -->
 <div class="tr" id="tr" role="dialog" aria-modal="true" aria-label="Intro: Muhammad Hamza, Data Analyst and Automation Specialist" hidden>
   <div class="tr-box" id="trBox">
-    <!-- the live intro's photo (him at a laptop), set up as on the live site: darkened, edges faded, slow push -->
-    <div class="tr-bg" aria-hidden="true"><img src="/images/hero/laptop-a2.webp" alt="" width="1296" height="1616"></div>
-    <div class="tr-grain" aria-hidden="true"></div>
+    <!-- the intro is a video (3 Dec 2026), made frame by frame from the code intro in concepts/intro-film -->
+    <video class="tr-vid" id="trVid" muted playsinline preload="none" aria-hidden="true"></video>
     <div class="tr-stage" id="trStage" aria-live="polite"></div>
     <div class="tr-ui">
       <span class="tr-bar" aria-hidden="true"><i id="trBar"></i></span>
@@ -872,23 +873,23 @@ ul, ol { list-style: none; }
       link: "https://app.powerbi.com/view?r=eyJrIjoiMzkyMTJlMGMtY2E1MC00MTJhLWI3MmUtNzE2ZjM5YzA4OTQxIiwidCI6IjJhYWI5ZmQxLTI3NjctNGQ1MC04NTVlLThjMTQ0MWZkNjY2NiIsImMiOjl9" },
     conf("social-media-monitoring", { client: PSO, line: "Built a view of flagged content by platform, province, narrative type and trend.", chip: "Geo severity map",
       problem: "See where flagged content is concentrating.", solution: "Breakdowns by platform, category and district, with a geo severity map and a region shape map.",
-      result: "Concentration visible at a glance.", shots: [{ label: "Dashboard, data blurred", src: IMG + "conf-social.webp" }] }),
+      result: "Concentration visible at a glance.", shots: [["Dashboard", "conf-social"], ["Severity Map", "conf-social-severity"], ["Shape Map", "conf-social-shape"]].map(function (p) { return { label: p[0], src: IMG + p[1] + ".webp" }; }) }),
     conf("sentiment-analysis", { client: PSO, line: "Built a sentiment report: each item labelled by DeepSeek, mapped by district.", chip: "DeepSeek labels",
       problem: "Know the mood behind the coverage.", solution: "Python sends each item to the DeepSeek API for a positive, negative or neutral label; a four-page Power BI report shows the split and a deep-dive for each side.",
-      result: "The overall mood, plus a deep-dive for each side.", shots: [{ label: "Overview, data blurred", src: IMG + "conf-sentiment.webp" }] }),
+      result: "The overall mood, plus a deep-dive for each side.", shots: [["Overview", "conf-sentiment"], ["Positive", "conf-sentiment-positive"], ["Negative", "conf-sentiment-negative"], ["Neutral", "conf-sentiment-neutral"]].map(function (p) { return { label: p[0], src: IMG + p[1] + ".webp" }; }) }),
     conf("content-risk-severity", { client: PSO, line: "Built a risk view: posts scored by sensitivity, severity mapped by district.", chip: "Sensitivity scoring",
       problem: "Not every flagged post carries the same risk.", solution: "Each post is scored by content sensitivity, severity is mapped by district and likely targets are surfaced.",
-      result: "Severity by district and likely targets, in one view.", shots: [{ label: "Dashboard, data blurred", src: IMG + "conf-risk.webp" }] }),
+      result: "Severity by district and likely targets, in one view.", shots: [{ label: "Dashboard", src: IMG + "conf-risk.webp" }] }),
     conf("media-workers-insurance", { line: "Built a view of a welfare scheme's workers by province, city and news agency.", chip: "Workers by province",
       problemL: "The job", problem: "Let administrators slice a welfare scheme's numbers quickly.", solution: "The registered workforce by province, city and news agency, with filters, including gender.",
-      result: "The scheme at a glance.", shots: [{ label: "Dashboard, data blurred", src: IMG + "conf-media-workers.webp" }] }),
+      result: "The scheme at a glance.", shots: [{ label: "Dashboard", src: IMG + "conf-media-workers.webp" }] }),
     conf("campaign-tracking-looker", { line: "Built one Looker Studio report for campaign cost and impressions on four platforms.", chip: "4 platforms in one",
       problemL: "The job", problem: "Track every campaign's cost and impressions across Facebook, Instagram, YouTube and TikTok.", solution: "A two-page Looker Studio report: every campaign in one table, with filters, verification status and a trend over time.",
-      result: "Every campaign in one report.", shots: H.PAGES["campaign-tracking-looker"].map(function (p) { return { label: p.label + ", data blurred", src: p.src }; }) }),
+      result: "Every campaign in one report.", shots: H.PAGES["campaign-tracking-looker"].map(function (p) { return { label: p.label, src: p.src }; }) }),
     { key: "lead-report-looker", tab: "d", blur: 1, kind: "Client dashboard", title: "Lead report for a renovation company", line: "Built a live Looker Studio report of website quote requests, refreshed every 30 minutes.", chip: "Live, every 30 min",
       client: RENO, problemL: "The job", problem: "One live view of the quote requests from the website.", solution: "A Looker Studio report on live website data that refreshes every 30 minutes, with no contact details in it.",
       features: ["Requests and acceptance rate", "Estimate and accepted value", "Average and median m²", "Requests per month by channel", "New build or existing home", "Job size, hour, top cities"], tools: ["Looker Studio"], result: "A live lead report, refreshed every 30 minutes.",
-      note: "Real client work: numbers, places and the company name are blurred, and the report link stays private.", shots: [{ label: "Report, data blurred", src: IMG + "client-leads-looker.webp" }] },
+      note: "Real client work: numbers, places and the company name are blurred, and the report link stays private.", shots: [{ label: "Report", src: IMG + "client-leads-looker.webp" }] },
     auto("crm-lead-automation", { client: RENO, line: "Ran an AI WhatsApp assistant and its lead automations, with call booking and follow-ups.", chip: "Lead automations, live",
       problemL: "The job", problem: "Every new lead gets an answer, a follow-up and a call slot.", solution: "An AI WhatsApp assistant and its lead automations in LeadFlow Pro (HighLevel).", result: "Lead automations, live." }),
     auto("n8n-lead-system", { client: RENO, line: "Rebuilt the same lead system in self-hosted n8n, with a two-way HubSpot sync.", chip: "Replaces a paid platform",
@@ -1171,89 +1172,48 @@ ul, ol { list-style: none; }
     b.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); var l = document.querySelector && document.querySelector(".logo"); if (l && l.focus) l.focus({ preventScroll: true }); });
   })();
 
-  /* intro trailer (the live site's "Play intro", in this page's colours): 9 short scenes, about 27 seconds.
-     Only one number, 7+ years (his call, 24 Nov: no counts of dashboards, automations or industries). Pictures come from this page. */
+  /* intro: a video since 3 Dec 2026 (Hamza: smooth on every PC, less work for the browser). It was made frame by frame
+     from the code intro (concepts/intro-film), so every frame is there and evenly spaced: 16:9 for computers, 9:15 for
+     phones (the page's 620px switch), first frame as poster, 27.8 seconds, no sound. The last scene's words and its
+     "See my work" button are HTML on top of the video, so they stay sharp and clickable. */
   (function () {
-    var tr = $("tr"), box = $("trBox"), stage = $("trStage"), bar = $("trBar"), IMGP = "/concepts/trust/img/";
-    var NC = ["crm-lead-automation", "n8n-lead-system", "landbot-whatsapp-bot"];
-    var CODE = H.AUTO.filter(function (a) { return NC.indexOf(a.id) < 0; }), NOCODE = H.AUTO.filter(function (a) { return NC.indexOf(a.id) >= 0; });
-    /* the cards use small 640px copies (intro-*.webp, about 20 KB each), so they are there in time even on a slow line */
-    var DASH = H.TOP.map(function (t) { return t.img.split("/").pop(); }).concat(["dash-hospital-overview.webp", "conf-social.webp", "conf-sentiment.webp", "conf-risk.webp", "conf-media-workers.webp", "client-leads-looker.webp"]).map(function (n) { return IMGP + "intro-" + n; });
-    var INDS = IND.map(function (x) { return x[2]; });
-    var SC = [
-      { t: "mh", d: 1700 },
-      { t: "big", d: 1800, big: "7<em>+</em>", line: "Years of experience" },
-      { t: "big", d: 1700, big: "Dashboards", line: "&amp; reports, from raw data", mid: true },
-      { t: "fan", d: 3400 },
-      { t: "big", d: 1700, big: "Workflows", line: "on autopilot", mid: true },
-      { t: "mont", d: 5600, list: CODE },
-      { t: "big", d: 1600, big: "No<em>-</em>code", line: "Automation", word: true },
-      { t: "mont", d: 3300, list: NOCODE },
-      { t: "words", d: 2800, big: "Industries" },
-      { t: "end", d: 4200 }
-    ];
-    var TOTAL = 0, START = SC.map(function (s) { var a = TOTAL; TOTAL += s.d; return a; });
-    function html(s) {
-      if (s.t === "mh") return '<div class="tr-sc"><img class="tr-mh" src="' + IMGP + 'mh-logo-white.webp" alt="mh"><p class="tr-kick">Data Analyst · Automation</p></div>';
-      if (s.t === "big") return '<div class="tr-sc"><p class="tr-big' + (s.word ? " word" : "") + (s.mid ? " mid" : "") + '">' + s.big + '</p><p class="tr-line">' + s.line + "</p></div>";
-      /* dashboards fly out of a box that opens, as in the live intro; the box says "Raw data" (no counts on this site) */
-      if (s.t === "fan") return '<div class="tr-sc wide tr-bxs"><div class="tr-bxc">' + DASH.map(function (src, k) {
-        var nb = DASH.length, t = nb > 1 ? k / (nb - 1) : .5, ang = -62 + t * 124, rad = ang * Math.PI / 180;
-        var tx = Math.sin(rad) * 34, ty = (-Math.cos(rad) * 30 - 8) * 9 / 16, tym = (-Math.cos(rad) * 36 - 10) * 1.2, txm = Math.sin(rad) * 25;
-        return '<span style="--k:' + k + ";--tx:" + tx.toFixed(1) + "cqw;--ty:" + ty.toFixed(1) + "cqw;--tym:" + tym.toFixed(1) + "cqw;--txm:" + txm.toFixed(1) + "cqw;--r:" + (ang * .35).toFixed(1) + 'deg"><img src="' + src + '" alt="" decoding="async"></span>';
-      }).join("") + '</div><div class="tr-bx"><div class="tr-bx-lid"></div><div class="tr-bx-body"><span>Raw data</span></div></div></div>';
-      if (s.t === "mont") return '<div class="tr-sc wide tr-mt">' + s.list.map(function (a) { return '<img src="' + IMGP + "auto-" + a.id + '.webp" alt="">'; }).join("") + '<p class="tr-cap"><small></small><b></b></p></div>';
-      if (s.t === "words") return '<div class="tr-sc"><p class="tr-big mid">' + s.big + '</p><div class="tr-words">' + INDS.map(function (w, i) { return '<span style="--i:' + i + '">' + esc(w) + "</span>"; }).join("") + "</div></div>";
-      return '<div class="tr-sc tr-lock"><p class="pre">I turn your</p><h3><span>Data into <em>dashboards.</em></span><span>Busywork into <em>automation.</em></span></h3><p class="sm">Open to full-time roles &amp; freelance projects.</p><button type="button" class="btn btn--k" data-go="work">See my work</button></div>';
+    var tr = $("tr"), stage = $("trStage"), bar = $("trBar"), vid = $("trVid");
+    var START = [0, 1700, 3500, 5200, 8600, 10300, 15900, 17500, 20800, 23600], LAST = 9, TOTAL = 27800; /* scene starts in the video (ms) */
+    var LOCK = '<div class="tr-sc tr-lock"><p class="pre">I turn your</p><h3><span>Data into <em>dashboards.</em></span><span>Busywork into <em>automation.</em></span></h3><p class="sm">Open to full-time roles &amp; freelance projects.</p><button type="button" class="btn btn--k" data-go="work">See my work</button></div>';
+    var raf = 0, opener = null, lock = false;
+    function load() { /* the right video starts loading: at page load when the intro will open by itself, or when Play intro is pointed at */
+      var phone = !!(window.matchMedia && matchMedia("(max-width: 620px)").matches), s = "/video/intro-" + (phone ? "9x15" : "16x9");
+      if (vid.getAttribute("data-s") === s) return;
+      vid.setAttribute("data-s", s); vid.muted = true; vid.poster = s + ".webp"; vid.preload = "auto"; vid.src = s + ".mp4";
     }
-    var k = -1, timer = 0, mt = 0, raf = 0, t0 = 0, opener = null, keep = [], pre = 0;
-    function preload(all) {
-      var list = [];
-      if (pre < 1) list = list.concat([IMGP + "mh-logo-white.webp"], DASH);
-      if (all && pre < 2) list = list.concat(H.AUTO.map(function (a) { return IMGP + "auto-" + a.id + ".webp"; }));
-      pre = Math.max(pre, all ? 2 : 1);
-      list.forEach(function (src) { var im = new Image(); im.decoding = "async"; im.src = src; if (im.decode) im.decode().catch(function () {}); keep.push(im); });
+    function scene(ms) { var k = 0; while (k + 1 < START.length && ms >= START[k + 1]) k++; return k; }
+    function tick() {
+      if (tr.hidden) return;
+      var ms = (vid.currentTime || 0) * 1000, end = scene(ms) === LAST;
+      bar.style.transform = "scaleX(" + Math.min(1, ms / TOTAL).toFixed(4) + ")";
+      if (end !== lock) { lock = end; stage.innerHTML = end ? LOCK : ""; }
+      raf = window.requestAnimationFrame ? requestAnimationFrame(tick) : 0;
     }
-    function montage(s) {
-      var imgs = stage.querySelectorAll(".tr-mt img"), cap = stage.querySelector(".tr-cap"), j = 0;
-      function cut() {
-        var a = s.list[j];
-        [].forEach.call(imgs, function (im, q) { im.classList.toggle("on", q === j); });
-        cap.querySelector("small").textContent = a.runLabel; cap.querySelector("b").textContent = a.title;
-        cap.classList.remove("in"); void cap.offsetWidth; cap.classList.add("in"); j++;
-      }
-      cut(); mt = setInterval(function () { if (j < s.list.length) cut(); }, s.d / s.list.length);
-    }
-    function show(n) {
-      clearTimeout(timer); clearInterval(mt);
-      if (n >= SC.length) { close(); return; }
-      k = n; var s = SC[n];
-      stage.innerHTML = html(s);
-      box.classList.toggle("full", s.t === "fan" || s.t === "mont"); box.classList.toggle("dark", s.t === "mont");
-      if (s.t === "mont") montage(s);
-      if (s.t === "fan") [].forEach.call(stage.querySelectorAll(".tr-bxc img"), function (im) {
-        var ok = function () { im.parentNode.classList.add("ok"); };
-        if (im.complete && im.naturalWidth) ok(); else im.addEventListener("load", ok);
-      });
-      t0 = performance.now() - START[n];
-      timer = setTimeout(function () { show(n + 1); }, s.d);
-    }
-    function tick() { if (tr.hidden) return; bar.style.width = Math.min(100, (performance.now() - t0) / TOTAL * 100) + "%"; raf = window.requestAnimationFrame ? requestAnimationFrame(tick) : 0; }
     function open() {
       opener = document.activeElement;
-      preload(true);
-      tr.hidden = false; void tr.offsetWidth; tr.classList.add("on"); if (document.documentElement) document.documentElement.style.overflow = "hidden";
-      show(0); if (window.cancelAnimationFrame) cancelAnimationFrame(raf); raf = window.requestAnimationFrame ? requestAnimationFrame(tick) : 0; $("trSkip").focus();
+      load();
+      tr.hidden = false; void tr.offsetWidth; tr.classList.add("on"); if (document.documentElement) { document.documentElement.style.overflow = "hidden"; if (document.documentElement.classList) document.documentElement.classList.add("tr-open"); }
+      lock = false; stage.innerHTML = "";
+      try { vid.currentTime = 0; } catch (e) {}
+      var p = vid.play ? vid.play() : null;
+      if (p && p.catch) p.catch(function (e) { if (!e || e.name !== "AbortError") close(); }); /* video blocked (e.g. a phone saving power): no intro, the page stays usable */
+      if (window.cancelAnimationFrame) cancelAnimationFrame(raf); raf = window.requestAnimationFrame ? requestAnimationFrame(tick) : 0; $("trSkip").focus();
     }
     function close() {
-      clearTimeout(timer); clearInterval(mt); if (window.cancelAnimationFrame) cancelAnimationFrame(raf);
-      tr.classList.remove("on"); if (document.documentElement) document.documentElement.style.overflow = "";
-      setTimeout(function () { tr.hidden = true; stage.innerHTML = ""; }, 350);
+      if (window.cancelAnimationFrame) cancelAnimationFrame(raf); if (vid.pause) vid.pause();
+      tr.classList.remove("on"); if (document.documentElement) { document.documentElement.style.overflow = ""; if (document.documentElement.classList) document.documentElement.classList.remove("tr-open"); }
+      setTimeout(function () { tr.hidden = true; stage.innerHTML = ""; lock = false; }, 350);
       if (opener && opener.focus) opener.focus();
     }
+    vid.addEventListener("ended", close);
     $("playIntro").addEventListener("click", open);
-    $("playIntro").addEventListener("pointerenter", function () { preload(false); });
-    $("trNext").addEventListener("click", function () { show(k + 1); });
+    $("playIntro").addEventListener("pointerenter", load);
+    $("trNext").addEventListener("click", function () { var k = scene((vid.currentTime || 0) * 1000) + 1; if (k >= START.length) close(); else vid.currentTime = START[k] / 1000; });
     $("trSkip").addEventListener("click", close);
     tr.addEventListener("click", function (e) {
       if (e.target === tr) { close(); return; }
@@ -1261,14 +1221,12 @@ ul, ol { list-style: none; }
       if (go) { close(); var w = $("work"); if (w.scrollIntoView) w.scrollIntoView({ behavior: calm ? "auto" : "smooth" }); }
     });
     addEventListener("keydown", function (e) { if (tr.classList.contains("on") && e.key === "Escape") close(); });
-    /* the intro opens by itself on a visitor's first visit, as on the live site; not on a link to a section (#...), not with reduced motion; ?intro=1 always plays it */
+    /* the intro opens by itself every time the site opens (Hamza 3 Dec 2026); not on a link to a section (#...), not with reduced motion; ?intro=1 always plays it */
     (function () {
       try {
-        var loc = window.location || {}, seen = false, force = /[?&]intro=1/.test(loc.search || "");
-        try { seen = localStorage.getItem("hz-intro-seen") === "1"; } catch (e) {}
-        if (!force && (seen || loc.hash || calm)) return;
-        try { localStorage.setItem("hz-intro-seen", "1"); } catch (e) {}
-        preload(false); /* the dashboards start loading now, not after the whole page */
+        var loc = window.location || {}, force = /[?&]intro=1/.test(loc.search || "");
+        if (!force && (loc.hash || calm)) return;
+        load(); /* the video starts loading now, not after the whole page */
         var go = function () { setTimeout(function () { if (!tr.classList.contains("on")) open(); }, 350); };
         if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
       } catch (e) {} /* no browser (the AI facts builder reads this page in Node): just no auto-play */
