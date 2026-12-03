@@ -783,7 +783,7 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
 <div class="tr" id="tr" role="dialog" aria-modal="true" aria-label="Intro: Muhammad Hamza, Data Analyst and Automation Specialist" hidden>
   <div class="tr-box" id="trBox">
     <!-- the intro is a video (3 Dec 2026), made frame by frame from the code intro in concepts/intro-film -->
-    <video class="tr-vid" id="trVid" muted playsinline preload="none" aria-hidden="true"></video>
+    <video class="tr-vid" id="trVid" muted playsinline preload="none" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
     <div class="tr-stage" id="trStage" aria-live="polite"></div>
     <div class="tr-ui">
       <span class="tr-bar" aria-hidden="true"><i id="trBar"></i></span>
@@ -1180,11 +1180,24 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
     var tr = $("tr"), stage = $("trStage"), bar = $("trBar"), vid = $("trVid");
     var START = [0, 1700, 3500, 5200, 8600, 10300, 15900, 17500, 20800, 23600], LAST = 9, TOTAL = 27800; /* scene starts in the video (ms) */
     var LOCK = '<div class="tr-sc tr-lock"><p class="pre">I turn your</p><h3><span>Data into <em>dashboards.</em></span><span>Busywork into <em>automation.</em></span></h3><p class="sm">Open to full-time roles &amp; freelance projects.</p><button type="button" class="btn btn--k" data-go="work">See my work</button></div>';
-    var raf = 0, opener = null, lock = false;
-    function load() { /* the right video starts loading: at page load when the intro will open by itself, or when Play intro is pointed at */
+    var raf = 0, opener = null, lock = false, cur = "", jobs = {}, run = 0;
+    /* no download (Hamza 3 Dec 2026): the video sits on the server mixed with this key (tools/intro-video/protect.py), so a
+       right click, a copied link or a download manager gets no playable file; the page unmixes it and plays it from memory */
+    var INTRO_KEY = [109, 104, 45, 105, 110, 116, 114, 111, 45, 51, 100, 101, 99, 45, 50, 54];
+    vid.muted = true;
+    function fetchVideo(s) {
+      if (!window.fetch || !window.Blob || !window.URL || !URL.createObjectURL) return Promise.reject(new Error("no fetch"));
+      return fetch(s + ".dat").then(function (r) { if (!r.ok) throw new Error("video " + r.status); return r.arrayBuffer(); }).then(function (buf) {
+        var b = new Uint8Array(buf), n = INTRO_KEY.length;
+        for (var i = 0; i < b.length; i++) b[i] ^= INTRO_KEY[i % n];
+        return URL.createObjectURL(new Blob([b], { type: "video/mp4" }));
+      });
+    }
+    function load() { /* starts loading the right video (at page load when the intro will open by itself, or when Play intro is pointed at); resolves when it is ready */
       var phone = !!(window.matchMedia && matchMedia("(max-width: 620px)").matches), s = "/video/intro-" + (phone ? "9x15" : "16x9");
-      if (vid.getAttribute("data-s") === s) return;
-      vid.setAttribute("data-s", s); vid.muted = true; vid.poster = s + ".webp"; vid.preload = "auto"; vid.src = s + ".mp4";
+      if (cur !== s) { cur = s; vid.poster = s + ".webp"; }
+      if (!jobs[s]) { jobs[s] = fetchVideo(s); jobs[s].catch(function () { jobs[s] = null; }); }
+      return jobs[s].then(function (u) { if (cur === s && vid.getAttribute("src") !== u) vid.src = u; return u; });
     }
     function scene(ms) { var k = 0; while (k + 1 < START.length && ms >= START[k + 1]) k++; return k; }
     function tick() {
@@ -1196,15 +1209,19 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
     }
     function open() {
       opener = document.activeElement;
-      load();
+      var me = ++run;
       tr.hidden = false; void tr.offsetWidth; tr.classList.add("on"); if (document.documentElement) { document.documentElement.style.overflow = "hidden"; if (document.documentElement.classList) document.documentElement.classList.add("tr-open"); }
       lock = false; stage.innerHTML = "";
-      try { vid.currentTime = 0; } catch (e) {}
-      var p = vid.play ? vid.play() : null;
-      if (p && p.catch) p.catch(function (e) { if (!e || e.name !== "AbortError") close(); }); /* video blocked (e.g. a phone saving power): no intro, the page stays usable */
+      load().then(function () {
+        if (me !== run) return; /* closed meanwhile */
+        try { vid.currentTime = 0; } catch (e) {}
+        var p = vid.play ? vid.play() : null;
+        if (p && p.catch) p.catch(function (e) { if (me === run && (!e || e.name !== "AbortError")) close(); }); /* video blocked (e.g. a phone saving power): no intro, the page stays usable */
+      }, function () { if (me === run) close(); }); /* video could not be loaded: no intro */
       if (window.cancelAnimationFrame) cancelAnimationFrame(raf); raf = window.requestAnimationFrame ? requestAnimationFrame(tick) : 0; $("trSkip").focus();
     }
     function close() {
+      run++;
       if (window.cancelAnimationFrame) cancelAnimationFrame(raf); if (vid.pause) vid.pause();
       tr.classList.remove("on"); if (document.documentElement) { document.documentElement.style.overflow = ""; if (document.documentElement.classList) document.documentElement.classList.remove("tr-open"); }
       setTimeout(function () { tr.hidden = true; stage.innerHTML = ""; lock = false; }, 350);
@@ -1212,7 +1229,8 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
     }
     vid.addEventListener("ended", close);
     $("playIntro").addEventListener("click", open);
-    $("playIntro").addEventListener("pointerenter", load);
+    $("playIntro").addEventListener("pointerenter", function () { load().catch(function () {}); });
+    $("trBox").addEventListener("contextmenu", function (e) { e.preventDefault(); }); /* no "Save video as" menu on the intro */
     $("trNext").addEventListener("click", function () { var k = scene((vid.currentTime || 0) * 1000) + 1; if (k >= START.length) close(); else vid.currentTime = START[k] / 1000; });
     $("trSkip").addEventListener("click", close);
     tr.addEventListener("click", function (e) {
@@ -1226,7 +1244,7 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
       try {
         var loc = window.location || {}, force = /[?&]intro=1/.test(loc.search || "");
         if (!force && (loc.hash || calm)) return;
-        load(); /* the video starts loading now, not after the whole page */
+        load().catch(function () {}); /* the video starts loading now, not after the whole page */
         var go = function () { setTimeout(function () { if (!tr.classList.contains("on")) open(); }, 350); };
         if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
       } catch (e) {} /* no browser (the AI facts builder reads this page in Node): just no auto-play */
