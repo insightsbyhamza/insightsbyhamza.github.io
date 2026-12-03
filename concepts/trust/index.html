@@ -316,8 +316,8 @@ ul, ol { list-style: none; }
 .xrow li i.ti.dk { background: var(--ink); box-shadow: none; }
 .xrow ul.sk { flex: 1; gap: 6px; } /* the skills fill every line to the right edge of the cards above */
 .xrow ul.sk li { flex: 1 1 auto; justify-content: center; }
-.xrow ul.ce { flex: 1; gap: 6px; } /* the certificates also end at the cards' right edge (Hamza 3 Dec 2026) */
-.xrow ul.ce li { flex: 1 1 auto; justify-content: center; height: clamp(30px, 1.7vw, 33px); gap: 6px; padding: 0 10px 0 5px; font-size: clamp(11.5px, .66vw, 12.5px); } /* same size as the skill pills: the four certificates fit in one line (Hamza 3 Dec 2026) */
+.xrow ul.ce { flex: 1; gap: 6px; container-type: inline-size; } /* the certificates also end at the cards' right edge (Hamza 3 Dec 2026) */
+.xrow ul.ce li { flex: 1 1 auto; justify-content: center; height: clamp(30px, 1.7vw, 33px); gap: 6px; padding: 0 10px 0 5px; font-size: max(10.5px, min(clamp(11.5px, .66vw, 12.5px), calc((100cqi - 180px) / 81))); } /* same size as the skill pills, and the text gets a little smaller when the line is short, so the four certificates stay in one line down to about 1500px screens (Hamza 3 Dec 2026) */
 .xrow ul.ce li i { width: 18px; height: 18px; font-size: 9px; }
 .xrow:has(> ul.sk) > .k, .xrow:has(> ul.ce) > .k { line-height: clamp(30px, 1.7vw, 33px); } /* label centred on the smaller pills */
 .xrow ul.sk::after { content: ""; flex: 1000 1 0px; } /* the last line keeps its natural width: an invisible spacer takes its free space (Hamza: only the full lines flush) */
@@ -571,6 +571,7 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
   .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0; }
   .rail::before, .tag::before { display: none; }
   .xrow { flex-direction: column; align-items: flex-start; }
+  .xrow ul.ce { align-self: stretch; }
   .pipe-line { left: 39px; right: auto; top: 40px; bottom: 40px; width: 4px; height: auto; }
   .pipe-line::before { width: 100%; height: 0; animation-name: pfillv; }
   .pipe-line i { left: 50%; top: 0; margin: -8px 0 0 -8px; animation-name: pktv; }
