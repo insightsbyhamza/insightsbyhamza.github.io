@@ -318,7 +318,8 @@ ul, ol { list-style: none; }
 .xrow ul.sk li { flex: 1 1 auto; justify-content: center; }
 .xrow ul.ce { flex: 1; gap: 6px; container-type: inline-size; } /* the certificates also end at the cards' right edge (Hamza 3 Dec 2026) */
 .xrow ul.ce li { flex: 1 1 auto; justify-content: flex-start; height: clamp(30px, 1.7vw, 33px); gap: 6px; padding: 0 10px 0 5px; font-size: max(10.5px, min(clamp(11.5px, .66vw, 12.5px), calc((100cqi - 180px) / 81))); } /* same size as the skill pills, and the text gets a little smaller when the line is short, so the four certificates stay in one line down to about 1500px screens (Hamza 3 Dec 2026) */
-.xrow ul.ce li i { width: 18px; height: 18px; font-size: 9px; }
+.xrow ul.ce li i { flex: none; width: 18px; height: 18px; font-size: 9px; }
+.xrow ul.ce li i svg { display: block; width: 10px; height: 10px; fill: var(--ink); stroke: none; } /* the star is drawn, its box exactly in the middle of the circle (the text star sat ~0.8px low) */
 .xrow:has(> ul.sk) > .k, .xrow:has(> ul.ce) > .k { line-height: clamp(30px, 1.7vw, 33px); } /* label centred on the smaller pills */
 .xrow ul.sk::after { content: ""; flex: 1000 1 0px; } /* the last line keeps its natural width: an invisible spacer takes its free space (Hamza: only the full lines flush) */
 .xrow ul.sk li { height: clamp(30px, 1.7vw, 33px); gap: 6px; padding: 0 10px 0 5px; font-size: clamp(11.5px, .66vw, 12.5px); }
@@ -710,10 +711,10 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
         </div>
         <div class="xrow">
           <span class="k">Certified</span>
-          <ul class="ce" aria-label="Certifications"><li><i>★</i>Certified Ethical Hacking <small>Dec 2018 – Feb 2019</small></li>
-          <li><i>★</i>Front-End Developer Course <small>2019</small></li>
-          <li><i>★</i>Sponsored Ads Certification <small>Amazon · Dec 2022</small></li>
-          <li><i>★</i>Internet / Social Media Monitoring and Analysis <small>Aug 2023</small></li></ul>
+          <ul class="ce" aria-label="Certifications"><li><i><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -9.05 L2.25 -2.14 L9.51 -2.14 L3.63 2.14 L5.88 9.05 L0 4.77 L-5.88 9.05 L-3.63 2.14 L-9.51 -2.14 L-2.25 -2.14Z"/></svg></i>Certified Ethical Hacking <small>Dec 2018 – Feb 2019</small></li>
+          <li><i><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -9.05 L2.25 -2.14 L9.51 -2.14 L3.63 2.14 L5.88 9.05 L0 4.77 L-5.88 9.05 L-3.63 2.14 L-9.51 -2.14 L-2.25 -2.14Z"/></svg></i>Front-End Developer Course <small>2019</small></li>
+          <li><i><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -9.05 L2.25 -2.14 L9.51 -2.14 L3.63 2.14 L5.88 9.05 L0 4.77 L-5.88 9.05 L-3.63 2.14 L-9.51 -2.14 L-2.25 -2.14Z"/></svg></i>Sponsored Ads Certification <small>Amazon · Dec 2022</small></li>
+          <li><i><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -9.05 L2.25 -2.14 L9.51 -2.14 L3.63 2.14 L5.88 9.05 L0 4.77 L-5.88 9.05 L-3.63 2.14 L-9.51 -2.14 L-2.25 -2.14Z"/></svg></i>Internet / Social Media Monitoring and Analysis <small>Aug 2023</small></li></ul>
         </div>
         <div class="xrow">
           <span class="k">Resume</span>
@@ -874,6 +875,12 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
       result: "6 of 120 hospital trusts were at the 4-hour goal (82%) in October 2026.", note: "A portfolio project on public NHS England data (Open Government Licence v3.0), not work for the NHS. Some bed figures are NHS estimates.",
       shots: [["Overview", "overview"], ["Emergency", "emergency"], ["Beds", "beds"], ["Hospitals", "hospitals"]].map(function (p) { return { label: p[0], src: "/projects/hospital-operations/dash-hospital-" + p[1] + ".webp" }; }),
       link: "https://app.powerbi.com/view?r=eyJrIjoiMzkyMTJlMGMtY2E1MC00MTJhLWI3MmUtNzE2ZjM5YzA4OTQxIiwidCI6IjJhYWI5ZmQxLTI3NjctNGQ1MC04NTVlLThjMTQ0MWZkNjY2NiIsImMiOjl9" },
+    { key: "budget-control", tab: "d", kind: "Dashboard", title: "Budget Control: MTA Budget vs Actual", line: "Built a finance view of New York's MTA: budget against actual, month by month.", chip: "Ties to the MTA's own reports",
+      problem: "A $20 billion transport operator's monthly accounts: are costs inside the budget, and which line or unit moved?", solution: "Python downloads and cleans the MTA's open data; one Power BI model shows six pages, from the overview and a profit and loss to costs, income, units and each unit.",
+      features: ["Budget against actual, month by month", "Where the gap comes from (waterfall)", "Profit and loss to after debt service", "Cost lines against budget and last year", "Why fares changed: trips and fare per trip", "Drill-through to each unit"], tools: ["Power BI", "DAX", "Power Query", "Python"],
+      result: "Jan to Oct 2026: running costs $14.96 bn, 0.5% over the budget (+$69 m); 27 of 28 lines equal the MTA's own report.", note: "A portfolio project on the MTA's public open data (data.ny.gov), not work for the MTA. The full-year running cost is the report's own estimate.",
+      shots: [["Overview", "overview"], ["Profit & loss", "pnl"], ["Costs", "costs"], ["Income", "income"], ["Units", "units"], ["Unit detail", "unit"]].map(function (p) { return { label: p[0], src: "/projects/budget-control/dash-budget-" + p[1] + ".webp" }; }),
+      link: "https://app.powerbi.com/view?r=eyJrIjoiYmM5MjdkYjMtMWI0YS00ZGM3LWEzY2ItZGIzMDFiN2EzY2EzIiwidCI6IjJhYWI5ZmQxLTI3NjctNGQ1MC04NTVlLThjMTQ0MWZkNjY2NiIsImMiOjl9" },
     conf("social-media-monitoring", { client: PSO, line: "Built a view of flagged content by platform, province, narrative type and trend.", chip: "Geo severity map",
       problem: "See where flagged content is concentrating.", solution: "Breakdowns by platform, category and district, with a geo severity map and a region shape map.",
       result: "Concentration visible at a glance.", shots: [["Dashboard", "conf-social"], ["Severity Map", "conf-social-severity"], ["Shape Map", "conf-social-shape"]].map(function (p) { return { label: p[0], src: IMG + p[1] + ".webp" }; }) }),
@@ -919,7 +926,7 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
      portfolio projects: sales, Amazon, HR, esports last. Automations keep their order (the sort is stable). */
   /* 24 Nov (his call): Campaign Tracking and Sales in the first row; Media Workers third from last */
   var DORDER = ["lead-report-looker", "social-media-monitoring", "sentiment-analysis", "campaign-tracking-looker", "sales-supply-performance",
-    "hospital-operations", "content-risk-severity", "amazon-product-analytics", "media-workers-insurance", "hr-attrition-analytics", "tekken-8-career-analytics"];
+    "hospital-operations", "budget-control", "content-risk-severity", "amazon-product-analytics", "media-workers-insurance", "hr-attrition-analytics", "tekken-8-career-analytics"];
   var rank = function (c) { var i = DORDER.indexOf(c.key); return i < 0 ? 99 : i; };
   CASES.sort(function (a, b) { return rank(a) - rank(b); });
   var pf = $("pf"), tab = "d";
