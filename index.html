@@ -883,6 +883,12 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
       result: "Jan to Oct 2026: running costs $14.96 bn, 0.5% over the budget (+$69 m); 27 of 28 lines equal the MTA's own report.", note: "A portfolio project on the MTA's public open data (data.ny.gov), not work for the MTA. The full-year running cost is the report's own estimate.",
       shots: [["Overview", "overview"], ["Profit & loss", "pnl"], ["Costs", "costs"], ["Income", "income"], ["Units", "units"], ["Unit detail", "unit"]].map(function (p) { return { label: p[0], src: "/projects/budget-control/dash-budget-" + p[1] + ".webp" }; }),
       link: "https://app.powerbi.com/view?r=eyJrIjoiYmM5MjdkYjMtMWI0YS00ZGM3LWEzY2ItZGIzMDFiN2EzY2EzIiwidCI6IjJhYWI5ZmQxLTI3NjctNGQ1MC04NTVlLThjMTQ0MWZkNjY2NiIsImMiOjl9" },
+    { key: "lead-leak-finder", tab: "d", kind: "Dashboard", title: "Lead Leak Finder: Solar Sales Pipeline", line: "Built a sales-pipeline view for a solar installer that puts a dollar value on every leak.", chip: "Every leak priced in dollars",
+      problem: "A solar installer pays for leads but cannot see where they drop out: slow first replies, survey no-shows, quotes nobody chases, ads in areas that never give a job.", solution: "Python builds the leads, surveys, quotes, jobs and invoices; one Power BI model prices each leak in dollars on seven pages, with a 3D sales floor as a custom visual and a what-if page.",
+      features: ["Money lost per leak, in dollars", "Leads waiting for a first reply right now", "Win rate by time to first reply", "Quotes chased per sales rep", "Funnel and days per step", "3D sales floor inside the report", "What-if: money back per fix"], tools: ["Power BI", "DAX", "Power Query", "Python", "TypeScript", "three.js"],
+      result: "Last 30 days: $104,522 of work slipped away; two fixes (reply within 5 minutes, follow up on day 3 and 7) are worth $48,281.", note: "A portfolio project: the solar installer and all its numbers are generated in Python, so no client data is used. A fix is counted at half of its leak.",
+      shots: [["Overview", "overview"], ["Floor", "floor"], ["3D floor", "3d-floor"], ["Leaks", "leaks"], ["Pipeline", "pipeline"], ["Speed", "speed"], ["What-if", "what-if"]].map(function (p) { return { label: p[0], src: "/projects/lead-leak-finder/dash-leak-" + p[1] + ".webp" }; }),
+      link: "https://app.powerbi.com/view?r=eyJrIjoiMTU0MmNlN2EtZjRmYy00ZjZhLTlkMDItYmI4ZjJjMDEyNTliIiwidCI6IjJhYWI5ZmQxLTI3NjctNGQ1MC04NTVlLThjMTQ0MWZkNjY2NiIsImMiOjl9" },
     conf("social-media-monitoring", { client: PSO, line: "Built a view of flagged content by platform, province, narrative type and trend.", chip: "Geo severity map",
       problem: "See where flagged content is concentrating.", solution: "Breakdowns by platform, category and district, with a geo severity map and a region shape map.",
       result: "Concentration visible at a glance.", shots: [["Dashboard", "conf-social"], ["Severity Map", "conf-social-severity"], ["Shape Map", "conf-social-shape"]].map(function (p) { return { label: p[0], src: IMG + p[1] + ".webp" }; }) }),
@@ -928,7 +934,7 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
      portfolio projects: sales, Amazon, HR, esports last. Automations keep their order (the sort is stable). */
   /* 24 Nov (his call): Campaign Tracking and Sales in the first row; Media Workers third from last */
   var DORDER = ["lead-report-looker", "social-media-monitoring", "sentiment-analysis", "campaign-tracking-looker", "sales-supply-performance",
-    "hospital-operations", "budget-control", "content-risk-severity", "amazon-product-analytics", "media-workers-insurance", "hr-attrition-analytics", "tekken-8-career-analytics"];
+    "hospital-operations", "budget-control", "lead-leak-finder", "content-risk-severity", "amazon-product-analytics", "media-workers-insurance", "hr-attrition-analytics", "tekken-8-career-analytics"];
   var rank = function (c) { var i = DORDER.indexOf(c.key); return i < 0 ? 99 : i; };
   CASES.sort(function (a, b) { return rank(a) - rank(b); });
   var pf = $("pf"), tab = "d";
