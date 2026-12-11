@@ -228,7 +228,7 @@ ul, ol { list-style: none; }
 .gal .big img.il { object-fit: cover; }
 
 /* ---------- 4 industries ---------- */
-.ind { --c: var(--y); display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 12px; margin-top: clamp(20px, 3.4vh, 34px); }
+.ind { --c: var(--y); display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; margin-top: clamp(20px, 3.4vh, 34px); }
 .ind button { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; padding: 18px 16px; border-radius: 22px; text-align: left; box-shadow: inset 0 0 0 1px var(--line); transition: background .3s, box-shadow .3s, transform .3s var(--ease); }
 .ind button:hover { transform: translateY(-4px); background: #fff; box-shadow: inset 0 0 0 1.5px var(--y); }
 .ind i { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); }
@@ -242,9 +242,8 @@ ul, ol { list-style: none; }
 .ind .src-job { background: var(--ink); color: #fff; }
 .ind .src-client { background: var(--y); color: var(--ink); }
 .ind .src-project { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-@media (max-width: 1919px) { .ind .go { display: none; } .ind .src { right: 14px; } } /* 9 in one row: no room for the arrow */
-@media (min-width: 1461px) and (max-width: 1700px) { .ind button { padding: 18px 13px; } .ind i { width: 40px; height: 40px; border-radius: 12px; } .ind i svg { width: 22px; height: 22px; } .ind .src { right: 11px; } } /* narrow 9 in a row: label clear of the icon */
-@media (max-width: 1460px) { .ind { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ind .go { display: grid; } .ind .src { right: 52px; } }
+@media (max-width: 1820px) { .ind .go { display: none; } .ind .src { right: 14px; } } /* 8 in one row: no room for the arrow */
+@media (max-width: 1460px) { .ind { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ind .go { display: grid; } .ind .src { right: 52px; } }
 @media (min-width: 621px) and (max-width: 680px) { .ind .go { display: none; } .ind .src { right: 14px; } } /* narrow 3 per row: the label would touch the icon */
 
 /* ---------- 5 how I work: a data pipeline. A yellow dot travels the line and lights each step as it passes ---------- */
@@ -1090,8 +1089,7 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
     home: '<path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/>',
     pad: '<path d="M7.5 8h9a4.5 4.5 0 0 1 4.4 5.5l-.8 3.3a2.3 2.3 0 0 1-3.9 1L14.5 16h-5l-1.7 1.8a2.3 2.3 0 0 1-3.9-1l-.8-3.3A4.5 4.5 0 0 1 7.5 8Z"/><path d="M8 11v3M6.5 12.5h3"/><path d="M15.5 11.5h.01M17 13.5h.01"/>',
     care: '<path d="M12 20s-8-4.6-8-10.3A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 8 2.4C20 15.4 12 20 12 20Z"/><path d="M7.6 12.2h2.2l1.3-2.6 2 4.6 1.2-2h2.1"/>',
-  fin: '<circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.4c-.5-1-1.5-1.6-2.7-1.6-1.5 0-2.6.8-2.6 2 0 2.9 5.5 1.7 5.5 4.5 0 1.3-1.2 2.1-2.8 2.1-1.2 0-2.3-.6-2.8-1.6"/><path d="M12 6.3v1.5M12 16.4v1.5"/>',
-    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/>'
+  fin: '<circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.4c-.5-1-1.5-1.6-2.7-1.6-1.5 0-2.6.8-2.6 2 0 2.9 5.5 1.7 5.5 4.5 0 1.3-1.2 2.1-2.8 2.1-1.2 0-2.3-.6-2.8-1.6"/><path d="M12 6.3v1.5M12 16.4v1.5"/>'
   };
   // the work of one industry, in the order it is listed: public sector = the five internal dashboards and what the CV lists under that job
   var WORK = {
@@ -1107,7 +1105,6 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
     ["home", "crm-lead-automation", "Home services", "A live AI lead system for a renovation company", "Job"],
     ["care", "hospital-operations", "Healthcare", "A&E waits and beds across NHS England", "Project"],
     ["fin", "budget-control", "Finance", "Budget against actual for a $20 bn transport operator", "Project"],
-    ["sun", "lead-leak-finder", "Solar & energy", "Sales leaks priced in dollars for a solar installer", "Project"],
     ["pad", "tekken-8-career-analytics", "Esports", "A pro career: 273 matches, 32 tournaments", "Project"]];
   $("ind").innerHTML = IND.map(function (x) {
     return '<li><button type="button" data-case="' + x[1] + '"><i aria-hidden="true"><svg viewBox="0 0 24 24">' + SVG[x[0]] + '</svg></i><span class="src src-' + x[4].toLowerCase() + '">' + x[4] + '</span><span class="go" aria-hidden="true">→</span><b>' + esc(x[2]) + '</b><span class="ds">' + esc(x[3]) + "</span></button></li>";
