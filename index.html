@@ -322,7 +322,7 @@ ul, ol { list-style: none; }
 .xrow ul.ce li { flex: 1 1 auto; justify-content: flex-start; height: clamp(30px, 1.7vw, 33px); gap: 6px; padding: 0 10px 0 5px; font-size: max(10.5px, min(clamp(11.5px, .66vw, 12.5px), calc((100cqi - 180px) / 81))); } /* same size as the skill pills, and the text gets a little smaller when the line is short, so the four certificates stay in one line down to about 1500px screens (Hamza 3 Dec 2026) */
 .xrow ul.ce li i { flex: none; width: 18px; height: 18px; font-size: 9px; }
 .xrow ul.ce li i svg { display: block; width: 10px; height: 10px; fill: var(--ink); stroke: none; } /* the star is drawn, its box exactly in the middle of the circle (the text star sat ~0.8px low) */
-.xrow:has(> ul.sk) > .k, .xrow:has(> ul.ce) > .k { line-height: clamp(30px, 1.7vw, 33px); } /* label centred on the smaller pills */
+.xrow:has(> ul.sk) > .k, .xrow:has(> .skg) > .k, .xrow:has(> ul.ce) > .k { line-height: clamp(30px, 1.7vw, 33px); } /* label centred on the smaller pills */
 .xrow ul.sk::after { content: ""; flex: 1000 1 0px; } /* the last line keeps its natural width: an invisible spacer takes its free space (Hamza: only the full lines flush) */
 .xrow ul.sk li { height: clamp(30px, 1.7vw, 33px); gap: 6px; padding: 0 10px 0 5px; font-size: clamp(11.5px, .66vw, 12.5px); }
 .xrow li i.tx { font-size: 7.5px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
@@ -335,6 +335,14 @@ ul, ol { list-style: none; }
 .xrow li i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--y); font-style: normal; font-size: 11px; }
 .xrow li i svg { width: 13px; height: 13px; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .xrow li small { font-weight: 500; color: var(--mut); }
+/* 11 Dec 2026: four labelled skill rows, each flush to the right edge (the spacer only where a row wraps, below 1100 px) */
+.xrow .skg { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.xrow .sg { display: flex; align-items: flex-start; gap: 8px; }
+.xrow .sl { flex: none; width: clamp(132px, 9.2vw, 158px); line-height: clamp(30px, 1.7vw, 33px); font-size: clamp(11.5px, .66vw, 12.5px); font-weight: 600; color: var(--ink); white-space: nowrap; }
+.xrow .sg ul.sk::after { content: none; }
+.xrow .sg ul.sk li { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+@media (min-width: 1101px) and (max-width: 1340px) { .xrow .sl { width: 82px; white-space: normal; line-height: 1.2; display: flex; align-items: center; min-height: clamp(30px, 1.7vw, 33px); } }
+@media (min-width: 1101px) and (max-width: 1274px) { .xrow .sg ul.sk::after { content: ""; flex: 1000 1 0px; } }
 
 /* ---------- 7 contact ---------- */
 .end { margin: clamp(56px, 9vh, 96px) var(--pad) 0; padding: clamp(30px, 6vh, 60px) clamp(22px, 4vw, 64px); border-radius: 30px; background: var(--ink); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: clamp(20px, 4vw, 64px); align-items: end; }
@@ -575,6 +583,8 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
   .rail::before, .tag::before { display: none; }
   .xrow { flex-direction: column; align-items: flex-start; }
   .xrow ul.ce { align-self: stretch; }
+  .xrow .skg { align-self: stretch; }
+  .xrow .sg ul.sk::after { content: ""; flex: 1000 1 0px; }
   .pipe-line { left: 39px; right: auto; top: 40px; bottom: 40px; width: 4px; height: auto; }
   .pipe-line::before { width: 100%; height: 0; animation-name: pfillv; }
   .pipe-line i { left: 50%; top: 0; margin: -8px 0 0 -8px; animation-name: pktv; }
@@ -588,6 +598,7 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
 @media (max-width: 620px) {
   .nav .nr { gap: 6px; } .nav.so .nr > .btn { display: none; } .srch.on .srch-i { width: min(230px, calc(100vw - 196px)); }
   .svc, .pf, .how, .ind, .rail { grid-template-columns: minmax(0, 1fr); }
+  .xrow .sg { flex-direction: column; gap: 4px; } .xrow .sl { width: auto; line-height: 1.4; }
   .hp-c { padding: 22px; }
   .tr-box { width: 100%; aspect-ratio: 9 / 15; }
   .tr-bg { justify-content: center; }
@@ -709,7 +720,7 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
         </ol>
         <div class="xrow">
           <span class="k">Skills</span>
-          <ul class="sk" aria-label="Skills"><li><i class="ti"><img src="/icons/tools/powerbi.svg" alt=""></i>Power BI</li><li><i class="ti tx">fx</i>DAX</li><li><i class="ti tx">PQ</i>Power Query</li><li><i class="ti"><img src="/icons/tools/tableau.svg" alt=""></i>Tableau</li><li><i class="ti"><img src="/icons/tools/qlik.svg" alt=""></i>Qlik Sense</li><li><i class="ti"><img src="/icons/tools/looker.svg" alt=""></i>Looker Studio</li><li><i class="ti"><img src="/icons/tools/excel.svg" alt=""></i>Excel</li><li><i class="ti"><img src="/icons/tools/sql.svg" alt=""></i>SQL</li><li><i class="ti"><img src="/icons/tools/mysql.svg" alt=""></i>MySQL</li><li><i class="ti"><img src="/icons/tools/sqlserver.svg" alt=""></i>SQL Server</li><li><i class="ti"><img src="/icons/tools/msaccess.svg" alt=""></i>MS Access</li><li><i class="ti"><img src="/icons/tools/supabase.svg" alt=""></i>Supabase</li><li><i class="ti"><img src="/icons/tools/python.svg" alt=""></i>Python</li><li><i class="ti"><img src="/icons/tools/pandas.svg" alt=""></i>Pandas</li><li><i class="ti"><img src="/icons/tools/apacheairflow.svg" alt=""></i>Apache Airflow</li><li><i class="ti tx">BS4</i>BeautifulSoup</li><li><i class="ti"><img src="/icons/tools/selenium.svg" alt=""></i>Selenium</li><li><i class="ti"><img src="/icons/tools/playwright.svg" alt=""></i>Playwright</li><li><i class="ti"><img src="/icons/tools/n8n.svg" alt=""></i>n8n</li><li><i class="ti"><img src="/icons/tools/zapier.svg" alt=""></i>Zapier</li><li><i class="ti"><img src="/icons/tools/googleappsscript.svg" alt=""></i>Apps Script</li><li><i class="ti"><img src="/icons/tools/landbot.svg" alt=""></i>Landbot</li><li><i class="ti tx">HS</i>HubSpot</li><li><i class="ti"><img src="/icons/tools/deepseek.svg" alt=""></i>DeepSeek API</li><li><i class="ti dk"><img src="/icons/tools/whisper.svg" alt=""></i>OpenAI Whisper</li><li><i class="ti dk"><img src="/icons/tools/mcp.svg" alt=""></i>MCP servers</li><li><i class="ti"><img src="/icons/tools/brand24.svg" alt=""></i>Brand24</li><li><i class="ti"><img src="/icons/tools/synthesio.svg" alt=""></i>Synthesio</li><li><i class="ti"><img src="/icons/tools/spss.svg" alt=""></i>SPSS</li></ul>
+          <div class="skg" role="list" aria-label="Skills"><div class="sg" role="listitem"><span class="sl">BI &amp; analysis</span><ul class="sk" aria-label="BI &amp; analysis"><li><i class="ti"><img src="/icons/tools/powerbi.svg" alt=""></i>Power BI</li><li><i class="ti tx">fx</i>DAX</li><li><i class="ti tx">PQ</i>Power Query</li><li><i class="ti"><img src="/icons/tools/tableau.svg" alt=""></i>Tableau</li><li><i class="ti"><img src="/icons/tools/qlik.svg" alt=""></i>Qlik Sense</li><li><i class="ti"><img src="/icons/tools/looker.svg" alt=""></i>Looker Studio</li><li><i class="ti"><img src="/icons/tools/excel.svg" alt=""></i>Excel</li><li><i class="ti"><img src="/icons/tools/spss.svg" alt=""></i>SPSS</li></ul></div><div class="sg" role="listitem"><span class="sl">Data &amp; pipelines</span><ul class="sk" aria-label="Data &amp; pipelines"><li><i class="ti"><img src="/icons/tools/sql.svg" alt=""></i>SQL</li><li><i class="ti"><img src="/icons/tools/mysql.svg" alt=""></i>MySQL</li><li><i class="ti"><img src="/icons/tools/sqlserver.svg" alt=""></i>SQL Server</li><li><i class="ti"><img src="/icons/tools/msaccess.svg" alt=""></i>MS Access</li><li><i class="ti"><img src="/icons/tools/supabase.svg" alt=""></i>Supabase</li><li><i class="ti"><img src="/icons/tools/pandas.svg" alt=""></i>Pandas</li><li><i class="ti"><img src="/icons/tools/apacheairflow.svg" alt=""></i>Apache Airflow</li></ul></div><div class="sg" role="listitem"><span class="sl">Scraping &amp; monitoring</span><ul class="sk" aria-label="Scraping &amp; monitoring"><li><i class="ti"><img src="/icons/tools/python.svg" alt=""></i>Python</li><li><i class="ti tx">BS4</i>BeautifulSoup</li><li><i class="ti"><img src="/icons/tools/selenium.svg" alt=""></i>Selenium</li><li><i class="ti"><img src="/icons/tools/playwright.svg" alt=""></i>Playwright</li><li><i class="ti"><img src="/icons/tools/brand24.svg" alt=""></i>Brand24</li><li><i class="ti"><img src="/icons/tools/synthesio.svg" alt=""></i>Synthesio</li><li><i class="ti dk"><img src="/icons/tools/whisper.svg" alt=""></i>OpenAI Whisper</li></ul></div><div class="sg" role="listitem"><span class="sl">Automation &amp; AI</span><ul class="sk" aria-label="Automation &amp; AI"><li><i class="ti"><img src="/icons/tools/n8n.svg" alt=""></i>n8n</li><li><i class="ti"><img src="/icons/tools/zapier.svg" alt=""></i>Zapier</li><li><i class="ti"><img src="/icons/tools/googleappsscript.svg" alt=""></i>Apps Script</li><li><i class="ti"><img src="/icons/tools/landbot.svg" alt=""></i>Landbot</li><li><i class="ti tx">HS</i>HubSpot</li><li><i class="ti"><img src="/icons/tools/deepseek.svg" alt=""></i>DeepSeek API</li><li><i class="ti dk"><img src="/icons/tools/mcp.svg" alt=""></i>MCP servers</li></ul></div></div>
         </div>
         <div class="xrow">
           <span class="k">Certified</span>
