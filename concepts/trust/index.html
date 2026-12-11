@@ -849,7 +849,7 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
   var HP = [["d", "Dashboards & reports", "Your numbers sit in different spreadsheets.", "Clear dashboards and reports in Power BI, Tableau, Qlik Sense or Looker Studio, built on a clean data model.", ["Power BI", "Tableau", "Qlik Sense", "Looker Studio", "Excel", "SQL"]],
     ["a", "Automation", "Your team copies data and chases leads by hand.", "Python scrapers, data pipelines and WhatsApp lead bots that do it for them.", ["Python", "Airflow", "Selenium", "n8n", "Zapier", "Landbot"]]];
   $("bld").innerHTML = '<div class="hp">' + HP.map(function (x) {
-    return '<button type="button" class="hp-c k-' + x[0] + '" data-kind="' + x[0] + '"><span class="hp-top"><span class="hp-tag"><i></i>' + x[1] + '</span><span class="hp-go" aria-hidden="true">→</span></span><span class="hp-q"><span>“' + x[2] + '”</span></span><span class="hp-f">' + x[3] + '</span><span class="hp-ft"><small>Tools</small><span>' + x[4].join('<i aria-hidden="true">·</i>') + "</span></span></button>";
+    return '<button type="button" class="hp-c k-' + x[0] + '" data-kind="' + x[0] + '"><span class="hp-top"><span class="hp-tag"><i></i>' + x[1] + '</span><span class="hp-go" aria-hidden="true">→</span></span><span class="hp-q"><span>“' + x[2] + '”</span></span><span class="hp-f">' + x[3] + '</span><span class="hp-ft"><small>Built with</small><span>' + x[4].join('<i aria-hidden="true">·</i>') + "</span></span></button>";
   }).join("") + "</div>";
   $("bld").addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-kind]"); if (b) goWork(b.dataset.kind); });
 
