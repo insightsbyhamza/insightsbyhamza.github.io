@@ -46,7 +46,7 @@
       tools: BI, genres: ["E-commerce", "Pricing", "Reviews"], link: PBI.amazon
     },
     {
-      id: "tekken-8-career-analytics", kind: "dash", rank: 4, title: "Arslan Ash · Tekken 8 Career",
+      id: "tekken-8-career-analytics", kind: "dash", rank: 4, title: "Tekken 8 Career",
       img: "/projects/tekken-8-career-analytics/dash-arslan-ash.webp",
       kicker: "A pro esports career, in numbers",
       fact: "273 matches, 32 tournaments, 79.5% win rate in the analysed dataset.",
