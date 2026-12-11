@@ -258,8 +258,7 @@
     { role: "Web automation", sub: "Browser tasks", tools: [["Selenium", "selenium"], ["Playwright", "playwright"]] },
     { role: "Workflow automation", sub: "CRM & no-code", tools: [["Apps Script", "googleappsscript"], ["n8n", "n8n"], ["Zapier", "zapier"], ["Landbot", "landbot"]] },
     { role: "AI", sub: "", tools: [["DeepSeek API", "deepseek"], ["OpenAI Whisper", "whisper"], ["MCP servers", "mcp"]] },
-    { role: "Databases & languages", sub: "", tools: [["MySQL", "mysql"], ["Supabase", "supabase"], ["SQL", "sql"]] },
-    { role: "Monitoring & research", sub: "", tools: [["Brand24", "brand24"], ["Synthesio", "synthesio"], ["SPSS", "spss"]] }
+    { role: "Databases & languages", sub: "", tools: [["MySQL", "mysql"], ["Supabase", "supabase"], ["SQL", "sql"]] }
   ];
   var NUM = {
     "sales-supply-performance": ["5,821", "unit shortfall flagged across SKUs"],
