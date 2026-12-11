@@ -712,7 +712,7 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
         <p class="k">About · Experience</p>
         <h2>Where I built <mark>my skills.</mark></h2>
         <ol class="rail" aria-label="Career and education, newest first">
-          <li class="tag now"><time>Oct 2026 – Now</time><b>Growth Data &amp; AI Specialist</b><span>Remote Opus</span></li>
+          <li class="tag now"><time>Oct 2026 – Now</time><b>Growth Data &amp; AI Specialist</b><span>Loopin</span></li>
           <li class="tag"><time>Apr 2023 – Jun 2026</time><b>Data Analyst</b><span>Public Sector Organisation</span></li>
           <li class="tag"><time>Aug 2022 – Dec 2022</time><b>E-Commerce Specialist</b><span>Vapes Direct · Team Lead</span></li>
           <li class="tag"><time>Apr 2020 – Jun 2022</time><b>E-Commerce Officer</b><span>Izoc Solutions</span></li>
@@ -1345,8 +1345,8 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
     [/^\W*(hi+|hello|hey|salam|assalam[a-z ]*|aoa|good (morning|afternoon|evening)|how are you|how r u|what'?s up)\b[\s\S]{0,30}$/, function () { return "<p>Hi, I'm doing well, thank you for asking. I'd be glad to help with anything about my dashboards, reports or automation work.</p>"; }],
     [/^\W*(thanks|thank you|thx|shukriya)\b[\s\S]{0,30}$/, function () { return "<p>You're welcome. If anything else about my work comes up, just ask.</p>"; }],
     [/(how much|pricing|\bcosts?\b|\brates?\b|charge|budget|quote|\bfees?\b|\bprices?\b(?! ?(radar|track|monitor)))/, function () { return "<p>It depends on the scope. Send a short brief and we'll talk numbers.</p>" + mail("Project brief"); }],
-    [/(hire|availab|open to|full.?time|freelance|contact|email|reach|call|meet)/, function () { return "<p>Yes, open to full-time roles and freelance projects. Now at Remote Opus, since Oct 2026.</p>" + mail(); }],
-    [/(experience|background|years|career|who are you|yourself|cv|resume)/, function () { return "<p>7+ years in data, across 8+ industries. Remote Opus now; before that a public sector organisation, Vapes Direct and Izoc Solutions.</p>"; }],
+    [/(hire|availab|open to|full.?time|freelance|contact|email|reach|call|meet)/, function () { return "<p>Yes, open to full-time roles and freelance projects. Now at Loopin, since Oct 2026.</p>" + mail(); }],
+    [/(experience|background|years|career|who are you|yourself|cv|resume)/, function () { return "<p>7+ years in data, across 8+ industries. Loopin now; before that a public sector organisation, Vapes Direct and Izoc Solutions.</p>"; }],
     [/(certif|degree|education|universit|\bstud(y|ied)\b)/, function () { return "<p>Bachelor in Computer Sciences, The University of Lahore (2014–2018), plus three certifications and a front-end course. See About.</p>"; }],
     [/(tool|stack|tech|software|language)/, function () { return '<p>Tools I use:</p><p class="mini">' + tools.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</p>"; }],
     [/(process|how do you work|how you work|steps|approach|method|deliver|handover|documentation)/, function () { return "<p>Four steps: understand, design, build and check against the source, hand over with documentation.</p>"; }],
