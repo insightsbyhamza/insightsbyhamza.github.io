@@ -964,7 +964,7 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
     var list = WORK[x[2]].map(function (k) { return CASES.filter(function (c) { return c.key === k; })[0]; }).filter(Boolean);
     if (!ov.classList.contains("on")) last = document.activeElement;
     cs.style.setProperty("--c", "var(--y)"); cs.classList.add("wk"); cs.style.setProperty("--n", list.length < 4 ? list.length : 4);
-    cs.innerHTML = '<button type="button" class="x" id="csx" aria-label="Close">✕</button><div><small class="k">Industry · ' + esc(x[4]) + '</small><h3 id="csT">' + esc(x[2]) + '</h3><p class="wk-d">' + esc(x[3]) + '</p><div class="wk-g">' +
+    cs.innerHTML = '<button type="button" class="x" id="csx" aria-label="Close">✕</button><div><small class="k">Industry</small><h3 id="csT">' + esc(x[2]) + '</h3><p class="wk-d">' + esc(x[3]) + '</p><div class="wk-g">' +
       list.map(function (c, i) {
         return '<button type="button" class="pc" data-case="' + c.key + '" style="--c:' + c.c + ";--i:" + i + '"><span class="im">' + badge(c) + thumb(c) + '</span><span class="bd"><small>' + (c.tab === "d" ? "Dashboard" : "Automation") + "</small><b>" + esc(c.title.split(":")[0]) + '</b><span class="ft"><em>' + esc(c.chip) + '</em><span class="go">Case study →</span></span></span></button>';
       }).join("") + "</div></div>";
@@ -1107,7 +1107,7 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
     ["fin", "budget-control", "Finance", "Budget against actual for a $20 bn transport operator", "Project"],
     ["pad", "tekken-8-career-analytics", "Esports", "A pro career: 273 matches, 32 tournaments", "Project"]];
   $("ind").innerHTML = IND.map(function (x) {
-    return '<li><button type="button" data-case="' + x[1] + '"><i aria-hidden="true"><svg viewBox="0 0 24 24">' + SVG[x[0]] + '</svg></i><span class="src src-' + x[4].toLowerCase() + '">' + x[4] + '</span><span class="go" aria-hidden="true">→</span><b>' + esc(x[2]) + '</b><span class="ds">' + esc(x[3]) + "</span></button></li>";
+    return '<li><button type="button" data-case="' + x[1] + '"><i aria-hidden="true"><svg viewBox="0 0 24 24">' + SVG[x[0]] + '</svg></i><span class="go" aria-hidden="true">→</span><b>' + esc(x[2]) + '</b><span class="ds">' + esc(x[3]) + "</span></button></li>";
   }).join("");
   $("ind").addEventListener("click", function (e) {
     var b = e.target.closest("[data-case]"); if (!b) return;
