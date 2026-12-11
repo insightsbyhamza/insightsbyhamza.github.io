@@ -46,7 +46,7 @@
       tools: BI, genres: ["E-commerce", "Pricing", "Reviews"], link: PBI.amazon
     },
     {
-      id: "tekken-8-career-analytics", kind: "dash", rank: 4, title: "Arslan Ash: Tekken 8 Career",
+      id: "tekken-8-career-analytics", kind: "dash", rank: 4, title: "Arslan Ash · Tekken 8 Career",
       img: "/projects/tekken-8-career-analytics/dash-arslan-ash.webp",
       kicker: "A pro esports career, in numbers",
       fact: "273 matches, 32 tournaments, 79.5% win rate in the analysed dataset.",
@@ -245,7 +245,7 @@
         { t: "Interactive dashboards", tag: "Power BI", d: "Designed interactive Power BI dashboards across multiple datasets." },
         { t: "Star schemas", tag: "Power Query", d: "Built star-schema data models in Power Query with fact and dimension tables." },
         { t: "Advanced DAX", tag: "DAX", d: "Wrote advanced DAX: time intelligence, weighted averages and ratio calculations." },
-        { t: "Wired sources", tag: "Access, Excel, SQL Server", d: "Connected Power BI to Microsoft Access, Excel and SQL Server." },
+        { t: "Wired sources", tag: "Excel, Power BI Service", d: "Connected Power BI to Excel and published to Power BI Service workspaces with scheduled refresh." },
         { t: "Reports on autopilot", tag: "Python, Airflow, DeepSeek", d: "Automated the daily reporting process in Python, including an Airflow + DeepSeek monitoring pipeline." },
         { t: "Scrapers & alerts", tag: "Python, Whisper, MCP", d: "Built newspaper scrapers, a Brand24 automation tool, an urgent-case alert pipeline, Whisper transcription and an MCP-based YouTube sentiment tool." }
       ] }
