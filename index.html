@@ -726,7 +726,6 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
           <span class="k">Certified</span>
           <ul class="ce" aria-label="Certifications"><li><i><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -9.05 L2.25 -2.14 L9.51 -2.14 L3.63 2.14 L5.88 9.05 L0 4.77 L-5.88 9.05 L-3.63 2.14 L-9.51 -2.14 L-2.25 -2.14Z"/></svg></i>Certified Ethical Hacking <small>Dec 2018 – Feb 2019</small></li>
           <li><i><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -9.05 L2.25 -2.14 L9.51 -2.14 L3.63 2.14 L5.88 9.05 L0 4.77 L-5.88 9.05 L-3.63 2.14 L-9.51 -2.14 L-2.25 -2.14Z"/></svg></i>Front-End Developer Course <small>2019</small></li>
-          <li><i><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -9.05 L2.25 -2.14 L9.51 -2.14 L3.63 2.14 L5.88 9.05 L0 4.77 L-5.88 9.05 L-3.63 2.14 L-9.51 -2.14 L-2.25 -2.14Z"/></svg></i>Sponsored Ads Certification <small>Amazon · Dec 2022</small></li>
           <li><i><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -9.05 L2.25 -2.14 L9.51 -2.14 L3.63 2.14 L5.88 9.05 L0 4.77 L-5.88 9.05 L-3.63 2.14 L-9.51 -2.14 L-2.25 -2.14Z"/></svg></i>Internet / Social Media Monitoring and Analysis <small>Aug 2023</small></li></ul>
         </div>
         <div class="xrow">
@@ -1345,7 +1344,7 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
     [/(how much|pricing|\bcosts?\b|\brates?\b|charge|budget|quote|\bfees?\b|\bprices?\b(?! ?(radar|track|monitor)))/, function () { return "<p>It depends on the scope. Send a short brief and we'll talk numbers.</p>" + mail("Project brief"); }],
     [/(hire|availab|open to|full.?time|freelance|contact|email|reach|call|meet)/, function () { return "<p>Yes, open to full-time roles and freelance projects. Now at Loopin, since Oct 2026.</p>" + mail(); }],
     [/(experience|background|years|career|who are you|yourself|cv|resume)/, function () { return "<p>7+ years in data, across 8+ industries. Loopin now; before that a public sector organisation, Vapes Direct and Izoc Solutions.</p>"; }],
-    [/(certif|degree|education|universit|\bstud(y|ied)\b)/, function () { return "<p>Bachelor in Computer Sciences, The University of Lahore (2014–2018), plus three certifications and a front-end course. See About.</p>"; }],
+    [/(certif|degree|education|universit|\bstud(y|ied)\b)/, function () { return "<p>Bachelor in Computer Sciences, The University of Lahore (2014–2018), plus two certifications and a front-end course. See About.</p>"; }],
     [/(tool|stack|tech|software|language)/, function () { return '<p>Tools I use:</p><p class="mini">' + tools.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</p>"; }],
     [/(process|how do you work|how you work|steps|approach|method|deliver|handover|documentation)/, function () { return "<p>Four steps: understand, design, build and check against the source, hand over with documentation.</p>"; }],
     [/(industr|sector|domain|niche|field)/, function () { return "<p>" + IND.map(function (x) { return x[2]; }).join(", ") + ".</p>"; }],
