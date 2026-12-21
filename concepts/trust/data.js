@@ -239,7 +239,7 @@
         { t: "Advanced DAX", tag: "DAX", d: "Wrote advanced DAX: time intelligence, weighted averages and ratio calculations." },
         { t: "Wired sources", tag: "Excel, Power BI Service", d: "Connected Power BI to Excel and published to Power BI Service workspaces with scheduled refresh." },
         { t: "Reports on autopilot", tag: "Python, Airflow, DeepSeek", d: "Automated the daily reporting process in Python, including an Airflow pipeline that scrapes 29+ newspapers and scores sentiment with DeepSeek." },
-        { t: "Automation & alerts", tag: "Python, Whisper, MCP", d: "Built a Brand24 automation tool, an urgent-case alert pipeline, Whisper transcription and an MCP-based YouTube sentiment tool." }
+        { t: "Automation & alerts", tag: "Python, Selenium, Whisper, MCP", d: "Built a Facebook and Instagram post scraper, a Brand24 automation tool, an urgent-case alert pipeline, Whisper transcription and an MCP-based YouTube sentiment tool." }
       ] }
   ];
 

@@ -929,7 +929,7 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
       solution: "A form triggers a PDF, email and Drive copy; a watcher posts it to WhatsApp every 5 minutes.", result: "Under 5 minutes from form to alert, as designed." }),
     auto("brand24-monitoring", { line: "Built a one-form run: Brand24 search, PDF, sent to the right WhatsApp group.", chip: "No manual export",
       solution: "A Tkinter form takes the keywords; Selenium runs the search with filters, then downloads, renames, sends and archives the PDF.", result: "End-to-end, no manual export steps." }),
-    auto("facebook-instagram-scraper", { line: "Built a scraper that turns public profiles from a sheet into a clean CSV.", chip: "1-click to CSV",
+    auto("facebook-instagram-scraper", { client: PSO, line: "Built a scraper that turns public profiles from a sheet into a clean CSV.", chip: "1-click to CSV",
       solution: "A headless browser opens each public profile, scrolls the posts and writes captions, dates, engagement and links.", result: "Public posts to CSV in one click." }),
     auto("youtube-sentiment-mcp", { line: "Built an MCP tool: ask about a video, get the sentiment of its comments.", chip: "On-demand",
       solution: "A language model connected to the YouTube API through the Model Context Protocol.", result: "Audience sentiment on request, no manual export." }),
@@ -1103,7 +1103,7 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
   // the work of one industry, in the order it is listed: public sector = the five internal dashboards and what the CV lists under that job
   var WORK = {
     "Public sector & media": ["social-media-monitoring", "sentiment-analysis", "campaign-tracking-looker", "content-risk-severity", "media-workers-insurance",
-      "daily-media-monitoring", "urgent-case-alert", "brand24-monitoring", "youtube-sentiment-mcp", "speech-to-text", "landbot-whatsapp-bot"],
+      "daily-media-monitoring", "facebook-instagram-scraper", "urgent-case-alert", "brand24-monitoring", "youtube-sentiment-mcp", "speech-to-text", "landbot-whatsapp-bot"],
     "Home services": ["lead-report-looker", "crm-lead-automation", "n8n-lead-system", "lead-leak-finder"]
   };
   // [icon, case study it opens, industry, what I did there, source: Job = employer, Client = client work, Project = portfolio project]; x[2] is also used by the ask box
