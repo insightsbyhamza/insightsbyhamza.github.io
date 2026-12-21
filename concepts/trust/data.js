@@ -130,11 +130,11 @@
     { id: "daily-media-monitoring", title: "Daily media monitoring pipeline", visual: "flow",
       runtime: "Daily", runLabel: "Word report, on schedule",
       kicker: "The morning report, written before anyone arrives.",
-      problem: "Someone had to collect the day's coverage, judge its tone and type up a report every single morning.",
-      summary: "A scheduled pipeline scrapes the day's coverage, runs each item through the DeepSeek API for sentiment, then assembles a Word report with headlines, sentiment breakdown and source mix.",
-      tools: ["Python", "BeautifulSoup", "Selenium", "Apache Airflow", "DeepSeek API", "Word"],
+      problem: "Someone had to collect the day's coverage from dozens of newspapers, judge its tone and type up a report every single morning.",
+      summary: "An Apache Airflow pipeline runs site-aware Python scrapers on 29+ newspapers, with pagination and date filters, saves the articles as clean JSON/CSV, sends each item to the DeepSeek API for sentiment, then assembles a Word report with headlines, sentiment breakdown and source mix.",
+      tools: ["Python", "BeautifulSoup", "Selenium", "Playwright", "Apache Airflow", "DeepSeek API", "Word"],
       steps: ["Scheduled collection", "Data processing", "Sentiment classification", "Report generation", "Delivery"],
-      input: "Daily news coverage", output: "Daily Word report" },
+      input: "Daily coverage from 29+ newspapers", output: "Daily Word report" },
     { id: "urgent-case-alert", title: "Urgent-case alert pipeline", visual: "alert",
       runtime: "<5 min", runLabel: "from form to alert, as designed",
       kicker: "From a form to the response group, without a hand-off.",
@@ -159,14 +159,6 @@
       tools: ["Python", "Playwright", "Selenium"],
       steps: ["Target profiles", "Browser extraction", "Post metadata", "Structured CSV"],
       input: "Target handles from a sheet", output: "CSV: captions, dates, engagement, links" },
-    { id: "newspaper-archive-scraper", title: "Newspaper archive scraper", visual: "archive",
-      runtime: "Archive sweep", runLabel: "news sources automated",
-      kicker: "News archives read, scored and reported.",
-      problem: "Collecting articles from dozens of newspaper archives, then reading each for tone, took hours.",
-      summary: "Site-aware Python crawlers walk each paper's archive with pagination and date filters, pass items to the DeepSeek API for sentiment, and compile a ready-to-share PDF report.",
-      tools: ["Python", "BeautifulSoup", "Selenium", "Playwright", "DeepSeek API"],
-      steps: ["Source navigation", "Date filtering", "Article extraction", "Sentiment processing", "PDF reporting"],
-      input: "Newspaper archives", output: "JSON/CSV dataset and PDF report" },
     { id: "speech-to-text", title: "Speech-to-text transcription", visual: "wave",
       runtime: "Multi-language", runLabel: "audio to text",
       kicker: "Broadcast audio, searchable like print.",
@@ -185,7 +177,7 @@
       input: "A question about a video", output: "On-demand audience sentiment" }
   ];
   /* order for hiring managers: strongest business pipelines first, niche archive work last */
-  var AUTO_ORDER = ["daily-media-monitoring", "urgent-case-alert", "facebook-instagram-scraper", "newspaper-archive-scraper", "youtube-sentiment-mcp", "brand24-monitoring", "speech-to-text"];
+  var AUTO_ORDER = ["daily-media-monitoring", "urgent-case-alert", "facebook-instagram-scraper", "youtube-sentiment-mcp", "brand24-monitoring", "speech-to-text"];
   AUTO.sort(function (x, y) { return AUTO_ORDER.indexOf(x.id) - AUTO_ORDER.indexOf(y.id); });
   AUTO.forEach(function (a, i) {
     a.kind = "auto";
@@ -246,8 +238,8 @@
         { t: "Star schemas", tag: "Power Query", d: "Built star-schema data models in Power Query with fact and dimension tables." },
         { t: "Advanced DAX", tag: "DAX", d: "Wrote advanced DAX: time intelligence, weighted averages and ratio calculations." },
         { t: "Wired sources", tag: "Excel, Power BI Service", d: "Connected Power BI to Excel and published to Power BI Service workspaces with scheduled refresh." },
-        { t: "Reports on autopilot", tag: "Python, Airflow, DeepSeek", d: "Automated the daily reporting process in Python, including an Airflow + DeepSeek monitoring pipeline." },
-        { t: "Scrapers & alerts", tag: "Python, Whisper, MCP", d: "Built newspaper scrapers, a Brand24 automation tool, an urgent-case alert pipeline, Whisper transcription and an MCP-based YouTube sentiment tool." }
+        { t: "Reports on autopilot", tag: "Python, Airflow, DeepSeek", d: "Automated the daily reporting process in Python, including an Airflow pipeline that scrapes 29+ newspapers and scores sentiment with DeepSeek." },
+        { t: "Automation & alerts", tag: "Python, Whisper, MCP", d: "Built a Brand24 automation tool, an urgent-case alert pipeline, Whisper transcription and an MCP-based YouTube sentiment tool." }
       ] }
   ];
 

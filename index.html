@@ -923,12 +923,10 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
       problemL: "The job", problem: "Every new lead gets an answer, a follow-up and a call slot.", solution: "An AI WhatsApp assistant and its lead automations in LeadFlow Pro (HighLevel).", result: "Lead automations, live." }),
     auto("n8n-lead-system", { client: RENO, line: "Rebuilt the same lead system in self-hosted n8n, with a two-way HubSpot sync.", chip: "Replaces a paid platform",
       problemL: "The job", problem: "Move every live automation off a paid platform.", solution: "A spec of every live automation, rebuilt in self-hosted n8n: AI WhatsApp assistant, lead intake, Meta lead ads, calendar booking, alerts and a two-way HubSpot sync.", result: "Covered by automated tests; server go-live in preparation." }),
-    auto("daily-media-monitoring", { client: PSO, line: "Built a pipeline that scrapes the day's coverage and writes the morning Word report.", chip: "Daily, on schedule",
-      solution: "A scheduled pipeline: scrape, label sentiment with DeepSeek, write the Word report.", result: "A daily Word report, on schedule." }),
+    auto("daily-media-monitoring", { client: PSO, line: "Built an Airflow pipeline that scrapes 29+ newspapers and writes the morning Word report.", chip: "Daily, on schedule",
+      solution: "A scheduled Airflow pipeline: scrape 29+ newspapers, label sentiment with DeepSeek, write the Word report.", result: "A daily Word report, on schedule." }),
     auto("urgent-case-alert", { client: PSO, line: "Built a flow from a Google Form to a PDF alert in the WhatsApp response group.", chip: "Under 5 min, as designed",
       solution: "A form triggers a PDF, email and Drive copy; a watcher posts it to WhatsApp every 5 minutes.", result: "Under 5 minutes from form to alert, as designed." }),
-    auto("newspaper-archive-scraper", { client: PSO, line: "Built crawlers for newspaper archives, with tone labels and a PDF report.", chip: "News archives, automated",
-      solution: "Site-aware crawlers with pagination and date filters; DeepSeek labels the tone; a PDF report is compiled.", result: "News sources, automated." }),
     auto("brand24-monitoring", { line: "Built a one-form run: Brand24 search, PDF, sent to the right WhatsApp group.", chip: "No manual export",
       solution: "A Tkinter form takes the keywords; Selenium runs the search with filters, then downloads, renames, sends and archives the PDF.", result: "End-to-end, no manual export steps." }),
     auto("facebook-instagram-scraper", { line: "Built a scraper that turns public profiles from a sheet into a clean CSV.", chip: "1-click to CSV",
@@ -1105,7 +1103,7 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
   // the work of one industry, in the order it is listed: public sector = the five internal dashboards and what the CV lists under that job
   var WORK = {
     "Public sector & media": ["social-media-monitoring", "sentiment-analysis", "campaign-tracking-looker", "content-risk-severity", "media-workers-insurance",
-      "daily-media-monitoring", "newspaper-archive-scraper", "urgent-case-alert", "brand24-monitoring", "youtube-sentiment-mcp", "speech-to-text", "landbot-whatsapp-bot"],
+      "daily-media-monitoring", "urgent-case-alert", "brand24-monitoring", "youtube-sentiment-mcp", "speech-to-text", "landbot-whatsapp-bot"],
     "Home services": ["lead-report-looker", "crm-lead-automation", "n8n-lead-system", "lead-leak-finder"]
   };
   // [icon, case study it opens, industry, what I did there, source: Job = employer, Client = client work, Project = portfolio project]; x[2] is also used by the ask box
