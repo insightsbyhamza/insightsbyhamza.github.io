@@ -138,7 +138,7 @@
     { id: "client-hunt-lead-research", title: "Client Hunt: lead research tool", visual: "flow",
       runtime: "Area + niche", runLabel: "in, scored leads out",
       kicker: "An area and a niche in, a scored lead list out.",
-      problem: "Finding potential clients meant searching maps, opening every website and keeping notes by hand.",
+      problem: "Researching businesses meant searching maps, opening every website and keeping notes by hand.",
       summary: "Built with Claude Code: it pulls businesses for an area and niche from free open data, checks their websites, scores each lead and writes email drafts that are never sent automatically. Runs on SQLite locally and on Vercel with PostgreSQL (Supabase), with resumable background jobs and a do-not-contact list.",
       tools: ["Claude Code", "Node.js", "PostgreSQL", "Supabase", "SQLite", "Vercel"],
       steps: ["Area + niche", "Open map data", "Website check", "Lead score", "Email draft for review"],
