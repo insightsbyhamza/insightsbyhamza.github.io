@@ -924,6 +924,8 @@ html.tr-open body > :not(.tr), html.tr-open body > :not(.tr) *, html.tr-open bod
       problemL: "The job", problem: "Move every live automation off a paid platform.", solution: "A spec of every live automation, rebuilt in self-hosted n8n: AI WhatsApp assistant, lead intake, Meta lead ads, calendar booking, alerts and a two-way HubSpot sync.", result: "Covered by automated tests; server go-live in preparation." }),
     auto("daily-media-monitoring", { client: PSO, line: "Built an Airflow pipeline that scrapes 29+ newspapers and writes the morning Word report.", chip: "Daily, on schedule",
       solution: "A scheduled Airflow pipeline: scrape 29+ newspapers, label sentiment with DeepSeek, write the Word report.", result: "A daily Word report, on schedule." }),
+    auto("client-hunt-lead-research", { line: "Built a tool that finds businesses by area and niche, checks their websites and scores each lead.", chip: "Drafts, never auto-sent",
+      solution: "It pulls businesses from free open data, checks each website, scores every lead and writes an email draft to review. Runs on Vercel with PostgreSQL (Supabase), with resumable jobs and a do-not-contact list.", result: "A scored lead list with email drafts; nothing is sent without a person." }),
     auto("urgent-case-alert", { client: PSO, line: "Built a flow from a Google Form to a PDF alert in the WhatsApp response group.", chip: "Under 5 min, as designed",
       solution: "A form triggers a PDF, email and Drive copy; a watcher posts it to WhatsApp every 5 minutes.", result: "Under 5 minutes from form to alert, as designed." }),
     auto("brand24-monitoring", { line: "Built a one-form run: Brand24 search, PDF, sent to the right WhatsApp group.", chip: "No manual export",

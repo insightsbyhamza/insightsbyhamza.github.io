@@ -135,6 +135,14 @@
       tools: ["Python", "BeautifulSoup", "Selenium", "Playwright", "Apache Airflow", "DeepSeek API", "Word"],
       steps: ["Scheduled collection", "Data processing", "Sentiment classification", "Report generation", "Delivery"],
       input: "Daily coverage from 29+ newspapers", output: "Daily Word report" },
+    { id: "client-hunt-lead-research", title: "Client Hunt: lead research tool", visual: "flow",
+      runtime: "Area + niche", runLabel: "in, scored leads out",
+      kicker: "An area and a niche in, a scored lead list out.",
+      problem: "Finding potential clients meant searching maps, opening every website and keeping notes by hand.",
+      summary: "Built with Claude Code: it pulls businesses for an area and niche from free open data, checks their websites, scores each lead and writes email drafts that are never sent automatically. Runs on SQLite locally and on Vercel with PostgreSQL (Supabase), with resumable background jobs and a do-not-contact list.",
+      tools: ["Claude Code", "Node.js", "PostgreSQL", "Supabase", "SQLite", "Vercel"],
+      steps: ["Area + niche", "Open map data", "Website check", "Lead score", "Email draft for review"],
+      input: "An area and a niche", output: "Scored leads with email drafts" },
     { id: "urgent-case-alert", title: "Urgent-case alert pipeline", visual: "alert",
       runtime: "<5 min", runLabel: "from form to alert, as designed",
       kicker: "From a form to the response group, without a hand-off.",
@@ -177,7 +185,7 @@
       input: "A question about a video", output: "On-demand audience sentiment" }
   ];
   /* order for hiring managers: strongest business pipelines first, niche archive work last */
-  var AUTO_ORDER = ["daily-media-monitoring", "urgent-case-alert", "facebook-instagram-scraper", "youtube-sentiment-mcp", "brand24-monitoring", "speech-to-text"];
+  var AUTO_ORDER = ["daily-media-monitoring", "client-hunt-lead-research", "urgent-case-alert", "facebook-instagram-scraper", "youtube-sentiment-mcp", "brand24-monitoring", "speech-to-text"];
   AUTO.sort(function (x, y) { return AUTO_ORDER.indexOf(x.id) - AUTO_ORDER.indexOf(y.id); });
   AUTO.forEach(function (a, i) {
     a.kind = "auto";
